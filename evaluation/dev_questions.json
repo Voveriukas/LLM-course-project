@@ -1,0 +1,55 @@
+[
+  {
+    "id": "dev_001",
+    "category": "direct",
+    "question": "What is few-shot prompting?",
+    "answerable": true,
+    "gold_answer": "Few-shot prompting provides a small number of examples in the prompt. It is in-context learning and does not change the model weights.",
+    "gold_chunks": [
+      "lecture-05_p008",
+      "introduction-to-llm_p018"
+    ]
+  },
+  {
+    "id": "dev_002",
+    "category": "paraphrase",
+    "question": "Does showing examples to the model change its weights?",
+    "answerable": true,
+    "gold_answer": "No. Examples used for few-shot prompting are supplied in the context and do not update model weights.",
+    "gold_chunks": [
+      "lecture-05_p008",
+      "introduction-to-llm_p018"
+    ]
+  },
+  {
+    "id": "dev_003",
+    "category": "direct",
+    "question": "What is the purpose of causal masking?",
+    "answerable": true,
+    "gold_answer": "Causal masking prevents a position from reading future tokens, so training matches left-to-right generation.",
+    "gold_chunks": [
+      "lecture-03_p030"
+    ]
+  },
+  {
+    "id": "dev_004",
+    "category": "direct",
+    "question": "What does temperature do to token probabilities?",
+    "answerable": true,
+    "gold_answer": "Temperature rescales logits before softmax. Lower temperature sharpens the distribution and higher temperature flattens it without changing token ranking.",
+    "gold_chunks": [
+      "introduction-to-llm_p011"
+    ]
+  },
+  {
+    "id": "dev_005",
+    "category": "identifier",
+    "question": "What is cl100k?",
+    "answerable": true,
+    "gold_answer": "cl100k is a tokenizer/encoding vocabulary discussed in the course materials.",
+    "gold_chunks": [
+      "lecture-02_p013",
+      "lecture-02_p011"
+    ]
+  }
+]

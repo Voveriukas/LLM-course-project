@@ -1,0 +1,300 @@
+[
+  {
+    "id": "test_001",
+    "category": "direct",
+    "question": "What components make an LLM system more than just a language model?",
+    "answerable": true,
+    "gold_answer": "A language model estimates probabilities over token sequences. An LLM system adds the surrounding application components such as chat formatting, prompts, data, retrieval, tools, validation, logging, monitoring, and safety mechanisms.",
+    "gold_chunks": [
+      "introduction-to-llm_p019"
+    ]
+  },
+  {
+    "id": "test_002",
+    "category": "direct",
+    "question": "What does top-p sampling keep before sampling a token?",
+    "answerable": true,
+    "gold_answer": "Top-p keeps the smallest set of highest-probability tokens whose cumulative probability reaches the chosen p threshold, discards the rest, renormalizes, and samples from the retained set.",
+    "gold_chunks": [
+      "introduction-to-llm_p012"
+    ]
+  },
+  {
+    "id": "test_003",
+    "category": "direct",
+    "question": "What does a token ID represent?",
+    "answerable": true,
+    "gold_answer": "A token ID is an index or label for an entry in a tokenizer vocabulary. Arithmetic or numerical distance between token IDs has no semantic meaning.",
+    "gold_chunks": [
+      "lecture-02_p013"
+    ]
+  },
+  {
+    "id": "test_004",
+    "category": "direct",
+    "question": "What does context-budget arithmetic protect against, and what does it not guarantee?",
+    "answerable": true,
+    "gold_answer": "Context-budget arithmetic protects against silent truncation by reserving space for content, template overhead, output, and a safety margin. Fitting information inside the context window does not guarantee the model will use it effectively.",
+    "gold_chunks": [
+      "lecture-02_p034"
+    ]
+  },
+  {
+    "id": "test_005",
+    "category": "direct",
+    "question": "What does one attention head compute after the attention scores are softmaxed?",
+    "answerable": true,
+    "gold_answer": "The softmax turns attention scores into weights that sum to one, then the head multiplies those weights by the value vectors to produce a weighted blend of the available information.",
+    "gold_chunks": [
+      "lecture-04-recap_p004"
+    ]
+  },
+  {
+    "id": "test_006",
+    "category": "direct",
+    "question": "During ordinary inference, do the model weights change?",
+    "answerable": true,
+    "gold_answer": "No. During inference the model weights are frozen. Inference uses forward passes over the prompt and generated tokens, unlike training where weights are updated.",
+    "gold_chunks": [
+      "lecture-04_p022"
+    ]
+  },
+  {
+    "id": "test_007",
+    "category": "direct",
+    "question": "Where does BM25 tend to work well, and where does it tend to fail?",
+    "answerable": true,
+    "gold_answer": "BM25 works well for exact identifiers, names, codes, and rare words. It struggles when the query and passage use different words for the same meaning, across languages, and with word order or negation.",
+    "gold_chunks": [
+      "lecture-06_p006"
+    ]
+  },
+  {
+    "id": "test_008",
+    "category": "direct",
+    "question": "What parameters are trained in LoRA?",
+    "answerable": true,
+    "gold_answer": "LoRA freezes the original weight matrix and trains the two thin low-rank matrices A and B that form the update BA.",
+    "gold_chunks": [
+      "lecture-09_p009"
+    ]
+  },
+  {
+    "id": "test_009",
+    "category": "paraphrase",
+    "question": "Why can a citation look perfectly academic even when the cited paper does not exist?",
+    "answerable": true,
+    "gold_answer": "Citation format is highly predictable, so a language model can reproduce a convincing citation structure while filling uncertain factual fields with plausible text. Fluency and formatting therefore do not establish factual correctness.",
+    "gold_chunks": [
+      "introduction-to-llm_p020"
+    ]
+  },
+  {
+    "id": "test_010",
+    "category": "paraphrase",
+    "question": "Why does a Transformer need position information if attention already compares every token with other tokens?",
+    "answerable": true,
+    "gold_answer": "Attention by itself does not encode token order. Position information is added so the same token in different positions has a different representation, allowing the model to distinguish sequences with the same words in different orders.",
+    "gold_chunks": [
+      "lecture-03_p043"
+    ]
+  },
+  {
+    "id": "test_011",
+    "category": "paraphrase",
+    "question": "If a chatbot remembers my name in a later chat, does that prove its neural-network weights were updated?",
+    "answerable": true,
+    "gold_answer": "No. Ordinary inference keeps the weights fixed. An application can store information outside the model and supply it again as context or retrieve it later.",
+    "gold_chunks": [
+      "lecture-04_p023"
+    ]
+  },
+  {
+    "id": "test_012",
+    "category": "paraphrase",
+    "question": "Why are XML tags, quotes, or fenced blocks not a security boundary against instructions hidden inside retrieved text?",
+    "answerable": true,
+    "gold_answer": "Delimiters mark the intended distinction between instructions and data, but the model can still follow instructions inside the delimited data. They improve structure but do not enforce a security boundary.",
+    "gold_chunks": [
+      "lecture-05_p006"
+    ]
+  },
+  {
+    "id": "test_013",
+    "category": "paraphrase",
+    "question": "Why is a larger context window not the same as the model using every part of a long prompt equally well?",
+    "answerable": true,
+    "gold_answer": "Models can use information at different positions in a long context unevenly, with evidence of weaker use of information in the middle. A larger context window only increases capacity and does not guarantee uniform attention or effective use.",
+    "gold_chunks": [
+      "lecture-05_p030"
+    ]
+  },
+  {
+    "id": "test_014",
+    "category": "paraphrase",
+    "question": "In the course analogy, why is the embedding model called the librarian and the LLM called the reader?",
+    "answerable": true,
+    "gold_answer": "The embedding model cheaply selects which passages are relevant enough to enter the limited context, while the LLM reads those selected passages and generates the answer.",
+    "gold_chunks": [
+      "lecture-06_p003"
+    ]
+  },
+  {
+    "id": "test_015",
+    "category": "paraphrase",
+    "question": "A user asks a follow-up such as 'and the second one?'. What can be done before retrieval so the search query makes sense on its own?",
+    "answerable": true,
+    "gold_answer": "Use query rewriting to turn the follow-up into a standalone question before retrieval.",
+    "gold_chunks": [
+      "lecture-07_p042"
+    ]
+  },
+  {
+    "id": "test_016",
+    "category": "identifier",
+    "question": "In the cl100k example, what IDs are assigned to 'Student' and 'as', and what do those numbers tell us?",
+    "answerable": true,
+    "gold_answer": "'Student' has ID 14428 and 'as' has ID 300. The numbers are vocabulary labels only and do not encode semantic distance, token length, or adjacency.",
+    "gold_chunks": [
+      "lecture-02_p013"
+    ]
+  },
+  {
+    "id": "test_017",
+    "category": "identifier",
+    "question": "What k1 and b values were used in the course BM25 implementation?",
+    "answerable": true,
+    "gold_answer": "The implementation used k1 = 1.5 and b = 0.75.",
+    "gold_chunks": [
+      "lecture-06_p006"
+    ]
+  },
+  {
+    "id": "test_018",
+    "category": "identifier",
+    "question": "In the rank-8 LoRA example on Qwen3-1.7B, how many parameters were trainable and what percentage of the model was that?",
+    "answerable": true,
+    "gold_answer": "The q, k, v, and o projections across all 28 layers had about 3.2 million trainable parameters out of 1,721 million, about 0.19 percent.",
+    "gold_chunks": [
+      "lecture-09_p009"
+    ]
+  },
+  {
+    "id": "test_019",
+    "category": "identifier",
+    "question": "What peak memory was measured for rank-8 LoRA with a bf16 base and rank-8 QLoRA with a 4-bit base?",
+    "answerable": true,
+    "gold_answer": "The measured peak memory was 11.5 GB for rank-8 LoRA with the bf16 base and 9.1 GB for rank-8 QLoRA with the 4-bit base.",
+    "gold_chunks": [
+      "lecture-09_p010"
+    ]
+  },
+  {
+    "id": "test_020",
+    "category": "identifier",
+    "question": "What percentage of the course grade is the mid-term RAG prototype?",
+    "answerable": true,
+    "gold_answer": "The mid-term RAG prototype contributes 30 percent of the course grade.",
+    "gold_chunks": [
+      "course-overview_p009",
+      "course-overview_p010"
+    ]
+  },
+  {
+    "id": "test_021",
+    "category": "difficult",
+    "question": "You need answers from private documents that change over time and every answer should cite a source. Should the main solution be prompting, RAG, or fine-tuning?",
+    "answerable": true,
+    "gold_answer": "RAG is the appropriate main solution because it changes what the model reads, supports private or changing facts, and supports citations. Fine-tuning is not recommended for teaching the model changing documents.",
+    "gold_chunks": [
+      "lecture-08_p030",
+      "lecture-09_p029"
+    ]
+  },
+  {
+    "id": "test_022",
+    "category": "difficult",
+    "question": "Why should retrieval quality and generation quality be measured separately in a RAG system?",
+    "answerable": true,
+    "gold_answer": "They fail at different stages. Retrieval determines whether the needed evidence reaches the prompt, while generation determines whether the model correctly uses evidence that was supplied. One overall accuracy number hides which component needs fixing.",
+    "gold_chunks": [
+      "lecture-07_p026",
+      "lecture-07_p031"
+    ]
+  },
+  {
+    "id": "test_023",
+    "category": "difficult",
+    "question": "The correct gold chunk is not among the retrieved chunks, and the generator replies 'Not in the documents.' What verdict should the course rubric assign?",
+    "answerable": true,
+    "gold_answer": "The verdict is retrieval_failure because no gold chunk reached the prompt. Retrieval is blamed first even if the generator behaved reasonably given the context it received.",
+    "gold_chunks": [
+      "lecture-07_p031"
+    ]
+  },
+  {
+    "id": "test_024",
+    "category": "difficult",
+    "question": "Why did the Lecture 07 experiment prefer three retrieved chunks over five chunks or two whole documents?",
+    "answerable": true,
+    "gold_answer": "Three chunks achieved the same 31 correct answers and 5 out of 5 correct refusals as five chunks while using fewer tokens and less time. It also outperformed two whole documents, which produced only 24 correct answers, used far more prompt tokens, and had more retrieval and citation problems.",
+    "gold_chunks": [
+      "lecture-07_p029"
+    ]
+  },
+  {
+    "id": "test_025",
+    "category": "misleading",
+    "question": "If an API returns output that matches a JSON Schema, does that guarantee the extracted date or other values are correct?",
+    "answerable": true,
+    "gold_answer": "No. A schema can constrain syntax, keys, types, and supported structural rules, but the application must still validate the factual values. In the course experiment, schema-valid outputs still contained field errors.",
+    "gold_chunks": [
+      "lecture-05_p013",
+      "lecture-05_p014"
+    ]
+  },
+  {
+    "id": "test_026",
+    "category": "misleading",
+    "question": "If a RAG answer is grounded in retrieved text and includes citations, is the retrieved text therefore trustworthy?",
+    "answerable": true,
+    "gold_answer": "No. Grounding reduces invented facts but does not make retrieved text trustworthy. Retrieved documents can contain misleading or malicious instructions, so they must be treated as untrusted input.",
+    "gold_chunks": [
+      "lecture-07_p043"
+    ]
+  },
+  {
+    "id": "test_027",
+    "category": "misleading",
+    "question": "Does increasing LoRA rank always improve held-out task performance?",
+    "answerable": true,
+    "gold_answer": "No. In the course experiment, the rank-32 adapter had more capacity but overfit, with low training loss, worse validation loss, and fewer correct held-out answers than lower-rank variants.",
+    "gold_chunks": [
+      "lecture-09_p020"
+    ]
+  },
+  {
+    "id": "test_028",
+    "category": "unanswerable",
+    "question": "Which exact NVIDIA GPU model was used for every recorded qwen3:8b experiment in the course?",
+    "answerable": false,
+    "gold_answer": "I could not find this in the provided course materials.",
+    "gold_chunks": []
+  },
+  {
+    "id": "test_029",
+    "category": "unanswerable",
+    "question": "What is the lecturer's favorite Python IDE?",
+    "answerable": false,
+    "gold_answer": "I could not find this in the provided course materials.",
+    "gold_chunks": []
+  },
+  {
+    "id": "test_030",
+    "category": "unanswerable",
+    "question": "On what exact date will the 2027 edition of this course begin?",
+    "answerable": false,
+    "gold_answer": "I could not find this in the provided course materials.",
+    "gold_chunks": []
+  }
+]

@@ -1,0 +1,332 @@
+{
+  "system_name": "baseline_dense",
+  "split": "dev",
+  "summary": {
+    "questions": 5,
+    "answerable_questions": 5,
+    "unanswerable_questions": 0,
+    "retrieval_hit_count": 4,
+    "retrieval_hit_rate": 0.8,
+    "mrr_at_k": 0.8,
+    "exact_refusals_on_unanswerable": 0,
+    "exact_refusal_rate": null,
+    "valid_citation_label_count": 5,
+    "valid_citation_label_rate": 1.0,
+    "mean_latency_seconds": 136.908,
+    "by_category": {
+      "direct": {
+        "count": 3,
+        "answerable": 3,
+        "retrieval_hits": 3
+      },
+      "paraphrase": {
+        "count": 1,
+        "answerable": 1,
+        "retrieval_hits": 0
+      },
+      "identifier": {
+        "count": 1,
+        "answerable": 1,
+        "retrieval_hits": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "dev_001",
+      "category": "direct",
+      "question": "What is few-shot prompting?",
+      "answerable": true,
+      "gold_answer": "Few-shot prompting provides a small number of examples in the prompt. It is in-context learning and does not change the model weights.",
+      "gold_chunks": [
+        "lecture-05_p008",
+        "introduction-to-llm_p018"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-05_p008",
+          "source": "lecture-05.pdf",
+          "pdf_page": 8,
+          "slide_number": 8,
+          "score": 0.5558070540428162
+        },
+        {
+          "rank": 2,
+          "chunk_id": "introduction-to-llm_p018",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 18,
+          "slide_number": 18,
+          "score": 0.48738619685173035
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-05_p007",
+          "source": "lecture-05.pdf",
+          "pdf_page": 7,
+          "slide_number": 7,
+          "score": 0.47603368759155273
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-05_p023",
+          "source": "lecture-05.pdf",
+          "pdf_page": 23,
+          "slide_number": 23,
+          "score": 0.3739859461784363
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "Few-shot prompting is a technique where a model is provided with a small number of examples in the prompt to guide its understanding and response to a new task. This method allows the model to perform new tasks based on a description and a few examples, without changing its internal weights. The examples are used to show the model the expected format and style of the task, which helps in generating accurate outputs. The examples are typically included as part of the prompt, and they influence the model's continuation by making certain responses more likely. This approach is part of in-context learning, where the model uses the provided examples to infer the correct task execution [S1], [S2], [S3].",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 197.718,
+      "manual_content_score": null,
+      "manual_support": null,
+      "manual_verdict": null,
+      "manual_reason": ""
+    },
+    {
+      "id": "dev_002",
+      "category": "paraphrase",
+      "question": "Does showing examples to the model change its weights?",
+      "answerable": true,
+      "gold_answer": "No. Examples used for few-shot prompting are supplied in the context and do not update model weights.",
+      "gold_chunks": [
+        "lecture-05_p008",
+        "introduction-to-llm_p018"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-03_p012",
+          "source": "lecture-03.pdf",
+          "pdf_page": 12,
+          "slide_number": 12,
+          "score": 0.500359296798706
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-03_p032",
+          "source": "lecture-03.pdf",
+          "pdf_page": 32,
+          "slide_number": 29,
+          "score": 0.4941866397857666
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-03_p021",
+          "source": "lecture-03.pdf",
+          "pdf_page": 21,
+          "slide_number": 21,
+          "score": 0.48586946725845337
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-09_p002",
+          "source": "lecture-09.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.4782596826553345
+        }
+      ],
+      "retrieval_hit": false,
+      "first_gold_rank": null,
+      "reciprocal_rank": 0.0,
+      "answer": "Yes, showing examples to the model can change its weights. According to the course materials, when examples are provided, the model's weights are adjusted during the training process. This is part of the process where the model learns from the examples, and the weights are updated based on the input and output pairs. The training process involves modifying the weights to minimize the loss, which is a key aspect of how models are tuned [S4].",
+      "citations": [
+        4
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 114.538,
+      "manual_content_score": null,
+      "manual_support": null,
+      "manual_verdict": null,
+      "manual_reason": ""
+    },
+    {
+      "id": "dev_003",
+      "category": "direct",
+      "question": "What is the purpose of causal masking?",
+      "answerable": true,
+      "gold_answer": "Causal masking prevents a position from reading future tokens, so training matches left-to-right generation.",
+      "gold_chunks": [
+        "lecture-03_p030"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-03_p030",
+          "source": "lecture-03.pdf",
+          "pdf_page": 30,
+          "slide_number": 27,
+          "score": 0.4285128116607666
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-04_p006",
+          "source": "lecture-04.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.42702561616897583
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-03_p032",
+          "source": "lecture-03.pdf",
+          "pdf_page": 32,
+          "slide_number": 29,
+          "score": 0.400887668132782
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-03_p043",
+          "source": "lecture-03.pdf",
+          "pdf_page": 43,
+          "slide_number": 39,
+          "score": 0.40022653341293335
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The purpose of causal masking is to ensure that a model only reads itself and everything to the left, preventing it from accessing information to the right. This mechanism enforces a left-to-right processing order, which is essential for the model to learn prediction rather than mere copying during training. It also aligns the training process with the generation phase, ensuring that the model sees the same information during both stages [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 101.761,
+      "manual_content_score": null,
+      "manual_support": null,
+      "manual_verdict": null,
+      "manual_reason": ""
+    },
+    {
+      "id": "dev_004",
+      "category": "direct",
+      "question": "What does temperature do to token probabilities?",
+      "answerable": true,
+      "gold_answer": "Temperature rescales logits before softmax. Lower temperature sharpens the distribution and higher temperature flattens it without changing token ranking.",
+      "gold_chunks": [
+        "introduction-to-llm_p011"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "introduction-to-llm_p011",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.5165814757347107
+        },
+        {
+          "rank": 2,
+          "chunk_id": "introduction-to-llm_p013",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 13,
+          "slide_number": 13,
+          "score": 0.4326760768890381
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-10_p006",
+          "source": "lecture-10.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.4009506106376648
+        },
+        {
+          "rank": 4,
+          "chunk_id": "introduction-to-llm_p008",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 8,
+          "slide_number": 8,
+          "score": 0.3977554738521576
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "Temperature rescales the raw scores (logits) of tokens before applying the softmax function, which affects the distribution of token probabilities. A lower temperature (e.g., T = 0.5) sharpens the distribution, making the model more confident by assigning higher probabilities to the top tokens and lower probabilities to others. Conversely, a higher temperature (e.g., T = 2.0) flattens the distribution, leading to more varied and less confident predictions. Importantly, temperature does not reorder the tokens [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 134.422,
+      "manual_content_score": null,
+      "manual_support": null,
+      "manual_verdict": null,
+      "manual_reason": ""
+    },
+    {
+      "id": "dev_005",
+      "category": "identifier",
+      "question": "What is cl100k?",
+      "answerable": true,
+      "gold_answer": "cl100k is a tokenizer/encoding vocabulary discussed in the course materials.",
+      "gold_chunks": [
+        "lecture-02_p013",
+        "lecture-02_p011"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-02_p013",
+          "source": "lecture-02.pdf",
+          "pdf_page": 13,
+          "slide_number": 13,
+          "score": 0.36471471190452576
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-02_p011",
+          "source": "lecture-02.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.24546226859092712
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-10_p010",
+          "source": "lecture-10.pdf",
+          "pdf_page": 10,
+          "slide_number": 10,
+          "score": 0.23072549700737
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-10_p020",
+          "source": "lecture-10.pdf",
+          "pdf_page": 20,
+          "slide_number": 20,
+          "score": 0.20287606120109558
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "cl100k refers to a tokenizer and its associated vocabulary used in the course materials. It is one of the tokenizers mentioned, along with o200k, and is used to tokenize text into tokens, which are then assigned unique IDs. For example, in the materials, \"Student\" is assigned the ID 14428 and \"as\" is assigned the ID 300 using cl100k [S1]. Additionally, the same sentence can be tokenized differently by different tokenizers, such as cl100k and o200k [S2].",
+      "citations": [
+        1,
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 136.102,
+      "manual_content_score": null,
+      "manual_support": null,
+      "manual_verdict": null,
+      "manual_reason": ""
+    }
+  ]
+}
