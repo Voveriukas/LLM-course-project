@@ -2,6 +2,7 @@
 
 Knowledge Assistant / RAG project for the Large Language Models course.
 
+Authors - Evelina Vaitkevičiūtė, Dominykas Vilčinskas, Lukas Voveris
 ## Research question
 
 Does hybrid dense + BM25 retrieval improve retrieval and answer quality over a simple dense RAG baseline for questions about the course materials?
