@@ -70,6 +70,13 @@ llm-rag/
 |-- README.md
 ```
 
+## Dependencies
+The project requires the following dependencies:
+
+- Ollama: 0.40.19
+- PyMuPDF: 1.26.5
+- NumPy: 2.2.6
+  
 ## Setup
 
 1. Install Ollama and pull the models:
