@@ -458,14 +458,6 @@ def main():
         f"Saved: {output_path}"
     )
 
-    print()
-    print(
-        "Next: manually score "
-        "manual_content_score, manual_support, "
-        "manual_verdict, and manual_reason "
-        "in the saved JSON."
-    )
-
 
 if __name__ == "__main__":
     main()
