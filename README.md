@@ -2,6 +2,7 @@
 
 Knowledge Assistant / RAG project for the Large Language Models course.
 
+Authors - Evelina Vaitkevičiūtė, Dominykas Vilčinskas, Lukas Voveris
 ## Research question
 
 Does hybrid dense + BM25 retrieval improve retrieval and answer quality over a simple dense RAG baseline for questions about the course materials?
@@ -81,6 +82,13 @@ llm-rag/
 `-- README.md
 ```
 
+## Dependencies
+The project requires the following dependencies:
+
+- Ollama: 0.40.19
+- PyMuPDF: 1.26.5
+- NumPy: 2.2.6
+  
 ## Setup
 
 ### 1. Install Ollama and pull the models
