@@ -1,0 +1,1854 @@
+{
+  "system_name": "baseline_dense",
+  "split": "test",
+  "summary": {
+    "questions": 30,
+    "answerable_questions": 27,
+    "unanswerable_questions": 3,
+    "retrieval_hit_count": 23,
+    "retrieval_hit_rate": 0.8518518518518519,
+    "mrr_at_k": 0.75,
+    "exact_refusals_on_unanswerable": 2,
+    "exact_refusal_rate": 0.6666666666666666,
+    "valid_citation_label_count": 30,
+    "valid_citation_label_rate": 1.0,
+    "mean_latency_seconds": 96.773,
+    "by_category": {
+      "direct": {
+        "count": 8,
+        "answerable": 8,
+        "retrieval_hits": 8
+      },
+      "paraphrase": {
+        "count": 7,
+        "answerable": 7,
+        "retrieval_hits": 5
+      },
+      "identifier": {
+        "count": 5,
+        "answerable": 5,
+        "retrieval_hits": 5
+      },
+      "difficult": {
+        "count": 4,
+        "answerable": 4,
+        "retrieval_hits": 3
+      },
+      "misleading": {
+        "count": 3,
+        "answerable": 3,
+        "retrieval_hits": 2
+      },
+      "unanswerable": {
+        "count": 3,
+        "answerable": 0,
+        "retrieval_hits": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "test_001",
+      "category": "direct",
+      "question": "What components make an LLM system more than just a language model?",
+      "answerable": true,
+      "gold_answer": "A language model estimates probabilities over token sequences. An LLM system adds the surrounding application components such as chat formatting, prompts, data, retrieval, tools, validation, logging, monitoring, and safety mechanisms.",
+      "gold_chunks": [
+        "introduction-to-llm_p019"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "introduction-to-llm_p019",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 19,
+          "slide_number": 19,
+          "score": 0.7218766212463379
+        },
+        {
+          "rank": 2,
+          "chunk_id": "course-overview_p003",
+          "source": "course-overview.pdf",
+          "pdf_page": 3,
+          "slide_number": 3,
+          "score": 0.5775787830352783
+        },
+        {
+          "rank": 3,
+          "chunk_id": "introduction-to-llm_p023",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 23,
+          "slide_number": 23,
+          "score": 0.5192710161209106
+        },
+        {
+          "rank": 4,
+          "chunk_id": "course-overview_p014",
+          "source": "course-overview.pdf",
+          "pdf_page": 14,
+          "slide_number": 2,
+          "score": 0.5167685151100159
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "An LLM system includes additional components beyond the language model itself, such as the chat interface, prompts, data, retrieval, tools, validation, logging, and monitoring [S1]. These components contribute to the system's quality and safety, which depend on the whole system rather than just the model [S1]. Additionally, the system incorporates elements like agents, application architecture, monitoring, cost, and safety in its design [S4].",
+      "citations": [
+        1,
+        1,
+        4
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 96.319,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly identifies the application components surrounding the language model and cites supporting course material."
+    },
+    {
+      "id": "test_002",
+      "category": "direct",
+      "question": "What does top-p sampling keep before sampling a token?",
+      "answerable": true,
+      "gold_answer": "Top-p keeps the smallest set of highest-probability tokens whose cumulative probability reaches the chosen p threshold, discards the rest, renormalizes, and samples from the retained set.",
+      "gold_chunks": [
+        "introduction-to-llm_p012"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "introduction-to-llm_p012",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 12,
+          "slide_number": 12,
+          "score": 0.5308148860931396
+        },
+        {
+          "rank": 2,
+          "chunk_id": "introduction-to-llm_p013",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 13,
+          "slide_number": 13,
+          "score": 0.3731537163257599
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-05_p023",
+          "source": "lecture-05.pdf",
+          "pdf_page": 23,
+          "slide_number": 23,
+          "score": 0.3591742217540741
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-02_p034",
+          "source": "lecture-02.pdf",
+          "pdf_page": 34,
+          "slide_number": 34,
+          "score": 0.3479885160923004
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "Top-p sampling keeps the smallest set of tokens whose cumulative probability reaches the specified threshold $ p $ before sampling a token [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 64.907,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly states that top-p keeps the smallest high-probability set whose cumulative probability reaches p."
+    },
+    {
+      "id": "test_003",
+      "category": "direct",
+      "question": "What does a token ID represent?",
+      "answerable": true,
+      "gold_answer": "A token ID is an index or label for an entry in a tokenizer vocabulary. Arithmetic or numerical distance between token IDs has no semantic meaning.",
+      "gold_chunks": [
+        "lecture-02_p013",
+        "lecture-02_p023"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-02_p013",
+          "source": "lecture-02.pdf",
+          "pdf_page": 13,
+          "slide_number": 13,
+          "score": 0.5330338478088379
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-02_p015",
+          "source": "lecture-02.pdf",
+          "pdf_page": 15,
+          "slide_number": 15,
+          "score": 0.40487903356552124
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-02_p011",
+          "source": "lecture-02.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.38183918595314026
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-02_p037",
+          "source": "lecture-02.pdf",
+          "pdf_page": 37,
+          "slide_number": 37,
+          "score": 0.31688499450683594
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "A token ID represents an index into a vocabulary table, assigned in the order merges were learned. It is a label, not a measurement, and arithmetic on IDs is meaningless [S1]. The ID selects a learned row of numbers, where meaning enters one step later [S1].",
+      "citations": [
+        1,
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 79.13,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly explains that token IDs are vocabulary labels and that arithmetic on them has no semantic meaning."
+    },
+    {
+      "id": "test_004",
+      "category": "direct",
+      "question": "What does context-budget arithmetic protect against, and what does it not guarantee?",
+      "answerable": true,
+      "gold_answer": "Context-budget arithmetic protects against silent truncation by reserving space for content, template overhead, output, and a safety margin. Fitting information inside the context window does not guarantee the model will use it effectively.",
+      "gold_chunks": [
+        "lecture-02_p034"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-02_p034",
+          "source": "lecture-02.pdf",
+          "pdf_page": 34,
+          "slide_number": 34,
+          "score": 0.46752607822418213
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-02_p035",
+          "source": "lecture-02.pdf",
+          "pdf_page": 35,
+          "slide_number": 35,
+          "score": 0.3897656798362732
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-11_p013",
+          "source": "lecture-11.pdf",
+          "pdf_page": 13,
+          "slide_number": 13,
+          "score": 0.32789498567581177
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-05_p010",
+          "source": "lecture-05.pdf",
+          "pdf_page": 10,
+          "slide_number": 10,
+          "score": 0.29366588592529297
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The context-budget arithmetic protects against silent truncation, which occurs when instructions or evidence are dropped from one end of the context window [S1]. However, it does not guarantee fitting is not using; this requires choosing what to keep and then evaluating the answer [S1].",
+      "citations": [
+        1,
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 72.927,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly identifies silent truncation as the risk and states that fitting within the window does not guarantee effective use."
+    },
+    {
+      "id": "test_005",
+      "category": "direct",
+      "question": "What does one attention head compute after the attention scores are softmaxed?",
+      "answerable": true,
+      "gold_answer": "The softmax turns attention scores into weights that sum to one, then the head multiplies those weights by the value vectors to produce a weighted blend of the available information.",
+      "gold_chunks": [
+        "lecture-04-recap_p004",
+        "lecture-03_p023"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-03_p019",
+          "source": "lecture-03.pdf",
+          "pdf_page": 19,
+          "slide_number": 19,
+          "score": 0.6005710959434509
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-04-recap_p004",
+          "source": "lecture-04-recap.pdf",
+          "pdf_page": 4,
+          "slide_number": 4,
+          "score": 0.5845211744308472
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-03_p023",
+          "source": "lecture-03.pdf",
+          "pdf_page": 23,
+          "slide_number": 23,
+          "score": 0.5754655599594116
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-03_p028",
+          "source": "lecture-03.pdf",
+          "pdf_page": 28,
+          "slide_number": 26,
+          "score": 0.526784360408783
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 2,
+      "reciprocal_rank": 0.5,
+      "answer": "After the attention scores are softmaxed, one attention head computes the weighted sum of the values. This is done by multiplying the softmaxed scores (which are weights that sum to 1) with the values, resulting in a new row that represents the weighted blend of the values [S2].",
+      "citations": [
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 74.415,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correct weighted-value-sum explanation with direct support from the cited attention slide."
+    },
+    {
+      "id": "test_006",
+      "category": "direct",
+      "question": "During ordinary inference, do the model weights change?",
+      "answerable": true,
+      "gold_answer": "No. During inference the model weights are frozen. Inference uses forward passes over the prompt and generated tokens, unlike training where weights are updated.",
+      "gold_chunks": [
+        "lecture-04_p022",
+        "lecture-04_p023",
+        "lecture-02_p020"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-03_p032",
+          "source": "lecture-03.pdf",
+          "pdf_page": 32,
+          "slide_number": 29,
+          "score": 0.48632293939590454
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-04_p023",
+          "source": "lecture-04.pdf",
+          "pdf_page": 23,
+          "slide_number": 22,
+          "score": 0.47233638167381287
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-03_p012",
+          "source": "lecture-03.pdf",
+          "pdf_page": 12,
+          "slide_number": 12,
+          "score": 0.4527028501033783
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-09_p032",
+          "source": "lecture-09.pdf",
+          "pdf_page": 32,
+          "slide_number": 2,
+          "score": 0.42273953557014465
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 2,
+      "reciprocal_rank": 0.5,
+      "answer": "During ordinary inference, the model weights do not change. The weights are fixed during a conversation, and any changes to the model's behavior are due to the context provided, not updates to the weights themselves [S2].",
+      "citations": [
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 83.474,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly states that ordinary inference keeps weights fixed and behavior changes can come from context."
+    },
+    {
+      "id": "test_007",
+      "category": "direct",
+      "question": "Where does BM25 tend to work well, and where does it tend to fail?",
+      "answerable": true,
+      "gold_answer": "BM25 works well for exact identifiers, names, codes, and rare words. It struggles when the query and passage use different words for the same meaning, across languages, and with word order or negation.",
+      "gold_chunks": [
+        "lecture-06_p006"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-06_p006",
+          "source": "lecture-06.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.3634544610977173
+        },
+        {
+          "rank": 2,
+          "chunk_id": "workshop-06_p009",
+          "source": "workshop-06.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.35563549399375916
+        },
+        {
+          "rank": 3,
+          "chunk_id": "workshop-06_p011",
+          "source": "workshop-06.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.3438425660133362
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-06_p025",
+          "source": "lecture-06.pdf",
+          "pdf_page": 25,
+          "slide_number": 25,
+          "score": 0.3399331867694855
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "BM25 tends to work well with exact identifiers, names, codes, and rare words [S1]. It is effective for these types of queries because it relies on the frequency of words in the passage and their rarity across the corpus, which helps in identifying precise matches.\n\nBM25 tends to fail with different words for the same meaning, other languages, word order, and negation. For example, \"resit\" is not recognized as \"retake\" by BM25, and it struggles with cross-lingual queries or queries where the meaning is conveyed through different words [S1]. Additionally, BM25 cannot see words it was not given, which limits its ability to handle queries without shared terms [S2].",
+      "citations": [
+        1,
+        1,
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 157.006,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly describes BM25 strengths and weaknesses, with supporting cited passages."
+    },
+    {
+      "id": "test_008",
+      "category": "direct",
+      "question": "What parameters are trained in LoRA?",
+      "answerable": true,
+      "gold_answer": "LoRA freezes the original weight matrix and trains the two thin low-rank matrices A and B that form the update BA.",
+      "gold_chunks": [
+        "lecture-09_p009"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-09_p009",
+          "source": "lecture-09.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.6329807043075562
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-09_p002",
+          "source": "lecture-09.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.5666263103485107
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-04_p022",
+          "source": "lecture-04.pdf",
+          "pdf_page": 22,
+          "slide_number": 21,
+          "score": 0.5519555807113647
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-09_p011",
+          "source": "lecture-09.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.5375273823738098
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "In LoRA, the parameters that are trained are the matrices $ A $ and $ B $, which are the only trained weights in the low-rank update. These matrices have dimensions $ r \\times 2048 $ and $ 2048 \\times r $, respectively, where $ r $ is the rank of the update [S1]. The main weight matrix $ W $ remains frozen during training.",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 99.673,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly states that LoRA trains A and B while keeping W frozen."
+    },
+    {
+      "id": "test_009",
+      "category": "paraphrase",
+      "question": "Why can a citation look perfectly academic even when the cited paper does not exist?",
+      "answerable": true,
+      "gold_answer": "Citation format is highly predictable, so a language model can reproduce a convincing citation structure while filling uncertain factual fields with plausible text. Fluency and formatting therefore do not establish factual correctness.",
+      "gold_chunks": [
+        "introduction-to-llm_p020"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-10_p025",
+          "source": "lecture-10.pdf",
+          "pdf_page": 25,
+          "slide_number": 25,
+          "score": 0.43020665645599365
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-07_p028",
+          "source": "lecture-07.pdf",
+          "pdf_page": 28,
+          "slide_number": 28,
+          "score": 0.4176298975944519
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-07_p020",
+          "source": "lecture-07.pdf",
+          "pdf_page": 20,
+          "slide_number": 20,
+          "score": 0.3278614282608032
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-08_p017",
+          "source": "lecture-08.pdf",
+          "pdf_page": 17,
+          "slide_number": 17,
+          "score": 0.3246000111103058
+        }
+      ],
+      "retrieval_hit": false,
+      "first_gold_rank": null,
+      "reciprocal_rank": 0.0,
+      "answer": "A citation can look perfectly academic even when the cited paper does not exist because the citation mechanism relies on the format and structure of the citation, not the actual existence or content of the cited document. The citation is treated as a pointer, not a proof, and the system checks for id validity and answer correctness based on the format and the presence of the id in the prompt and index, rather than verifying the actual existence of the cited paper [S2]. This can lead to situations where invented or non-existent citations are used, appearing academic but lacking real support.",
+      "citations": [
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 101.407,
+      "manual_content_score": 1,
+      "manual_support": false,
+      "manual_verdict": "retrieval_failure",
+      "manual_reason": "The answer reaches the broad idea that citation format can look convincing, but it misses the course explanation about probable citation fields and cites an evaluation slide rather than the relevant evidence."
+    },
+    {
+      "id": "test_010",
+      "category": "paraphrase",
+      "question": "Why does a Transformer need position information if attention already compares every token with other tokens?",
+      "answerable": true,
+      "gold_answer": "Attention by itself does not encode token order. Position information is added so the same token in different positions has a different representation, allowing the model to distinguish sequences with the same words in different orders.",
+      "gold_chunks": [
+        "lecture-03_p043"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-02_p037",
+          "source": "lecture-02.pdf",
+          "pdf_page": 37,
+          "slide_number": 37,
+          "score": 0.5519711971282959
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-03_p005",
+          "source": "lecture-03.pdf",
+          "pdf_page": 5,
+          "slide_number": 5,
+          "score": 0.49359577894210815
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-02_p029",
+          "source": "lecture-02.pdf",
+          "pdf_page": 29,
+          "slide_number": 29,
+          "score": 0.4886036515235901
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-04-recap_p006",
+          "source": "lecture-04-recap.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.4856347441673279
+        }
+      ],
+      "retrieval_hit": false,
+      "first_gold_rank": null,
+      "reciprocal_rank": 0.0,
+      "answer": "The Transformer needs position information because attention mechanisms alone do not inherently capture the sequential order of tokens. While attention allows each token to compare with all others, it does not explicitly encode positional relationships. Position information is necessary to ensure that the model understands the order of tokens in a sequence, which is critical for tasks like language modeling. This is highlighted in the course materials, which describe the role of position encoding in the Transformer architecture [S2].",
+      "citations": [
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 64.954,
+      "manual_content_score": 2,
+      "manual_support": false,
+      "manual_verdict": "retrieval_failure",
+      "manual_reason": "The answer is substantively correct, but the cited architecture overview does not establish the key claim that attention alone lacks token-order information."
+    },
+    {
+      "id": "test_011",
+      "category": "paraphrase",
+      "question": "If a chatbot remembers my name in a later chat, does that prove its neural-network weights were updated?",
+      "answerable": true,
+      "gold_answer": "No. Ordinary inference keeps the weights fixed. An application can store information outside the model and supply it again as context or retrieve it later.",
+      "gold_chunks": [
+        "lecture-04_p023"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-04_p023",
+          "source": "lecture-04.pdf",
+          "pdf_page": 23,
+          "slide_number": 22,
+          "score": 0.5477471947669983
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-04_p025",
+          "source": "lecture-04.pdf",
+          "pdf_page": 25,
+          "slide_number": 24,
+          "score": 0.47404974699020386
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-04_p011",
+          "source": "lecture-04.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.41196292638778687
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-04_p012",
+          "source": "lecture-04.pdf",
+          "pdf_page": 12,
+          "slide_number": 12,
+          "score": 0.38637271523475647
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "No, a chatbot remembering your name in a later chat does not necessarily prove its neural-network weights were updated. The chatbot could be using a different mechanism, such as app memory that persists outside the model and supplies the name back into the context [S1]. This is considered retrieval, not training. Therefore, the weights may not have changed.",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 71.98,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly explains that remembered information can come from application memory or context without weight updates."
+    },
+    {
+      "id": "test_012",
+      "category": "paraphrase",
+      "question": "Why are XML tags, quotes, or fenced blocks not a security boundary against instructions hidden inside retrieved text?",
+      "answerable": true,
+      "gold_answer": "Delimiters mark the intended distinction between instructions and data, but the model can still follow instructions inside the delimited data. They improve structure but do not enforce a security boundary.",
+      "gold_chunks": [
+        "lecture-05_p006"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-05_p006",
+          "source": "lecture-05.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.4272438883781433
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-07_p043",
+          "source": "lecture-07.pdf",
+          "pdf_page": 43,
+          "slide_number": 7,
+          "score": 0.33852332830429077
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-02_p014",
+          "source": "lecture-02.pdf",
+          "pdf_page": 14,
+          "slide_number": 14,
+          "score": 0.3251112401485443
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-07_p012",
+          "source": "lecture-07.pdf",
+          "pdf_page": 12,
+          "slide_number": 12,
+          "score": 0.3207056522369385
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "XML tags, quotes, or fenced blocks are not a security boundary against instructions hidden inside retrieved text because the model cannot always distinguish between instructions and data, even when such tags are used [S2]. The model treats all text as input, and if an instruction is embedded within retrieved text, it may still be followed, as demonstrated in the case of indirect prompt injection [S2]. This highlights the importance of treating source text as untrusted and applying additional safeguards, such as filtering before retrieval and grounding responses to the context.",
+      "citations": [
+        2,
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 114.293,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly explains why delimiters are not a security boundary and cites the indirect-prompt-injection material."
+    },
+    {
+      "id": "test_013",
+      "category": "paraphrase",
+      "question": "Why is a larger context window not the same as the model using every part of a long prompt equally well?",
+      "answerable": true,
+      "gold_answer": "Models can use information at different positions in a long context unevenly, with evidence of weaker use of information in the middle. A larger context window only increases capacity and does not guarantee uniform attention or effective use.",
+      "gold_chunks": [
+        "lecture-05_p030",
+        "lecture-07_p039"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-07_p039",
+          "source": "lecture-07.pdf",
+          "pdf_page": 39,
+          "slide_number": 3,
+          "score": 0.5763461589813232
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-05_p030",
+          "source": "lecture-05.pdf",
+          "pdf_page": 30,
+          "slide_number": 4,
+          "score": 0.5423981547355652
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-11_p032",
+          "source": "lecture-11.pdf",
+          "pdf_page": 32,
+          "slide_number": 32,
+          "score": 0.5328372716903687
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-02_p034",
+          "source": "lecture-02.pdf",
+          "pdf_page": 34,
+          "slide_number": 34,
+          "score": 0.519808292388916
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "A larger context window is not the same as the model using every part of a long prompt equally well because the position of information within the context affects how well it is used. Studies show that models perform better with information at the start or end of a long context compared to information in the middle [S2]. This means that even with a larger window, the model may not utilize all parts of the prompt equally effectively. Additionally, the model's ability to use different parts of the context can vary by task and model, so it is important to measure this effect on a specific model and task [S2].",
+      "citations": [
+        2,
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 104.044,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly explains that long-context position affects use of evidence and that capacity is not uniform use."
+    },
+    {
+      "id": "test_014",
+      "category": "paraphrase",
+      "question": "In the course analogy, why is the embedding model called the librarian and the LLM called the reader?",
+      "answerable": true,
+      "gold_answer": "The embedding model cheaply selects which passages are relevant enough to enter the limited context, while the LLM reads those selected passages and generates the answer.",
+      "gold_chunks": [
+        "lecture-06_p003"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-07_p003",
+          "source": "lecture-07.pdf",
+          "pdf_page": 3,
+          "slide_number": 3,
+          "score": 0.5280377268791199
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-06_p003",
+          "source": "lecture-06.pdf",
+          "pdf_page": 3,
+          "slide_number": 3,
+          "score": 0.5276746153831482
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-07_p006",
+          "source": "lecture-07.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.5130435228347778
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-11_p011",
+          "source": "lecture-11.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.4714268445968628
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 2,
+      "reciprocal_rank": 0.5,
+      "answer": "In the course analogy, the embedding model is called the librarian because it is responsible for embedding each text once, and every lookup is a dot product, effectively deciding what information goes into the context window [S2]. The LLM is called the reader because it uses the embedded information (provided by the librarian) to generate answers, similar to how a student would use an open-book exam to retrieve and apply knowledge [S1].",
+      "citations": [
+        2,
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 94.268,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly captures the librarian/reader analogy: retrieval selects what enters context and the LLM answers from the selected material."
+    },
+    {
+      "id": "test_015",
+      "category": "paraphrase",
+      "question": "A user asks a follow-up such as 'and the second one?'. What can be done before retrieval so the search query makes sense on its own?",
+      "answerable": true,
+      "gold_answer": "Use query rewriting to turn the follow-up into a standalone question before retrieval.",
+      "gold_chunks": [
+        "lecture-07_p042",
+        "lecture-07_p021",
+        "workshop-07_p014"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-07_p021",
+          "source": "lecture-07.pdf",
+          "pdf_page": 21,
+          "slide_number": 21,
+          "score": 0.4790869355201721
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-11_p021",
+          "source": "lecture-11.pdf",
+          "pdf_page": 21,
+          "slide_number": 21,
+          "score": 0.44171833992004395
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-06_p035",
+          "source": "lecture-06.pdf",
+          "pdf_page": 35,
+          "slide_number": 35,
+          "score": 0.3913262188434601
+        },
+        {
+          "rank": 4,
+          "chunk_id": "workshop-07_p014",
+          "source": "workshop-07.pdf",
+          "pdf_page": 14,
+          "slide_number": 14,
+          "score": 0.38793206214904785
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "Before retrieval, the follow-up question such as \"and the second one?\" can be rewritten or appended with the previous turn to make the search query more meaningful on its own. This approach ensures that the context is clear, allowing the retriever to understand the user's intent without relying solely on the conversation history [S1]. Additionally, rewriting the question first can help align it with the available data and improve retrieval accuracy [S4].",
+      "citations": [
+        1,
+        4
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 97.328,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly recommends rewriting the follow-up into a standalone retrieval query."
+    },
+    {
+      "id": "test_016",
+      "category": "identifier",
+      "question": "In the cl100k example, what IDs are assigned to 'Student' and 'as', and what do those numbers tell us?",
+      "answerable": true,
+      "gold_answer": "'Student' has ID 14428 and 'as' has ID 300. The numbers are vocabulary labels only and do not encode semantic distance, token length, or adjacency.",
+      "gold_chunks": [
+        "lecture-02_p013"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-02_p013",
+          "source": "lecture-02.pdf",
+          "pdf_page": 13,
+          "slide_number": 13,
+          "score": 0.6162125468254089
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-02_p011",
+          "source": "lecture-02.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.4585843086242676
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-02_p015",
+          "source": "lecture-02.pdf",
+          "pdf_page": 15,
+          "slide_number": 15,
+          "score": 0.4200860857963562
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-09_p006",
+          "source": "lecture-09.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.36913371086120605
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "In the cl100k example, the ID assigned to \"Student\" is 14428 and the ID assigned to \"as\" is 300 [S1]. These numbers are token IDs, which are labels, not measurements. They indicate the position of each token in the vocabulary table, assigned in the order merges were learned. Arithmetic on these IDs is meaningless, and they do not provide information about the relationship between tokens or their linguistic properties.",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 86.863,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correct IDs and correct interpretation of token IDs as labels rather than measurements."
+    },
+    {
+      "id": "test_017",
+      "category": "identifier",
+      "question": "What k1 and b values were used in the course BM25 implementation?",
+      "answerable": true,
+      "gold_answer": "The implementation used k1 = 1.5 and b = 0.75.",
+      "gold_chunks": [
+        "lecture-06_p006"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-06_p006",
+          "source": "lecture-06.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.473941445350647
+        },
+        {
+          "rank": 2,
+          "chunk_id": "workshop-06_p008",
+          "source": "workshop-06.pdf",
+          "pdf_page": 8,
+          "slide_number": 8,
+          "score": 0.3950499892234802
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-03_p027",
+          "source": "lecture-03.pdf",
+          "pdf_page": 27,
+          "slide_number": 26,
+          "score": 0.3906993567943573
+        },
+        {
+          "rank": 4,
+          "chunk_id": "workshop-06_p009",
+          "source": "workshop-06.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.3781602680683136
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The k1 and b values used in the course BM25 implementation were k1 = 1.5 and b = 0.75 [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 68.293,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correct BM25 parameter values."
+    },
+    {
+      "id": "test_018",
+      "category": "identifier",
+      "question": "In the rank-8 LoRA example on Qwen3-1.7B, how many parameters were trainable and what percentage of the model was that?",
+      "answerable": true,
+      "gold_answer": "The q, k, v, and o projections across all 28 layers had about 3.2 million trainable parameters out of 1,721 million, about 0.19 percent.",
+      "gold_chunks": [
+        "lecture-09_p009"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-09_p009",
+          "source": "lecture-09.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.6218709945678711
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-09_p010",
+          "source": "lecture-09.pdf",
+          "pdf_page": 10,
+          "slide_number": 10,
+          "score": 0.6032674908638
+        },
+        {
+          "rank": 3,
+          "chunk_id": "workshop-09_p007",
+          "source": "workshop-09.pdf",
+          "pdf_page": 7,
+          "slide_number": 7,
+          "score": 0.526386022567749
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-09_p020",
+          "source": "lecture-09.pdf",
+          "pdf_page": 20,
+          "slide_number": 20,
+          "score": 0.5213251709938049
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "In the rank-8 LoRA example on Qwen3-1.7B, there were 3.2 million trainable parameters [S1]. This represents 0.19% of the model's total parameters [S1].",
+      "citations": [
+        1,
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 102.02,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correct trainable-parameter count and percentage."
+    },
+    {
+      "id": "test_019",
+      "category": "identifier",
+      "question": "What peak memory was measured for rank-8 LoRA with a bf16 base and rank-8 QLoRA with a 4-bit base?",
+      "answerable": true,
+      "gold_answer": "The measured peak memory was 11.5 GB for rank-8 LoRA with the bf16 base and 9.1 GB for rank-8 QLoRA with the 4-bit base.",
+      "gold_chunks": [
+        "lecture-09_p010",
+        "lecture-09_p020"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-09_p020",
+          "source": "lecture-09.pdf",
+          "pdf_page": 20,
+          "slide_number": 20,
+          "score": 0.6264511346817017
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-09_p010",
+          "source": "lecture-09.pdf",
+          "pdf_page": 10,
+          "slide_number": 10,
+          "score": 0.6078670620918274
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-09_p009",
+          "source": "lecture-09.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.5088181495666504
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-04_p022",
+          "source": "lecture-04.pdf",
+          "pdf_page": 22,
+          "slide_number": 21,
+          "score": 0.48436251282691956
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The peak memory for rank-8 LoRA with a bf16 base was 11.5 GB [S2], and for rank-8 QLoRA with a 4-bit base, it was 9.1 GB [S2].",
+      "citations": [
+        2,
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 115.974,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correct measured peak-memory values with direct source support."
+    },
+    {
+      "id": "test_020",
+      "category": "identifier",
+      "question": "What percentage of the course grade is the mid-term RAG prototype?",
+      "answerable": true,
+      "gold_answer": "The mid-term RAG prototype contributes 30 percent of the course grade.",
+      "gold_chunks": [
+        "course-overview_p009",
+        "course-overview_p010"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "course-overview_p010",
+          "source": "course-overview.pdf",
+          "pdf_page": 10,
+          "slide_number": 10,
+          "score": 0.5905071496963501
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-08_p003",
+          "source": "lecture-08.pdf",
+          "pdf_page": 3,
+          "slide_number": 3,
+          "score": 0.5719114542007446
+        },
+        {
+          "rank": 3,
+          "chunk_id": "course-overview_p009",
+          "source": "course-overview.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.569572389125824
+        },
+        {
+          "rank": 4,
+          "chunk_id": "course-overview_p016",
+          "source": "course-overview.pdf",
+          "pdf_page": 16,
+          "slide_number": 4,
+          "score": 0.4808795750141144
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The mid-term RAG prototype accounts for 30% of the course grade [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 66.781,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correct course-grade percentage."
+    },
+    {
+      "id": "test_021",
+      "category": "difficult",
+      "question": "You need answers from private documents that change over time and every answer should cite a source. Should the main solution be prompting, RAG, or fine-tuning?",
+      "answerable": true,
+      "gold_answer": "RAG is the appropriate main solution because it changes what the model reads, supports private or changing facts, and supports citations. Fine-tuning is not recommended for teaching the model changing documents.",
+      "gold_chunks": [
+        "lecture-08_p030",
+        "lecture-09_p029",
+        "lecture-09_p005"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-08_p030",
+          "source": "lecture-08.pdf",
+          "pdf_page": 30,
+          "slide_number": 30,
+          "score": 0.5466513633728027
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-07_p033",
+          "source": "lecture-07.pdf",
+          "pdf_page": 33,
+          "slide_number": 33,
+          "score": 0.5169978737831116
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-09_p005",
+          "source": "lecture-09.pdf",
+          "pdf_page": 5,
+          "slide_number": 5,
+          "score": 0.49895215034484863
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-04-recap_p017",
+          "source": "lecture-04-recap.pdf",
+          "pdf_page": 17,
+          "slide_number": 11,
+          "score": 0.4914332926273346
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "Based on the course materials, the main solution should be RAG (Retrieval-Augmented Generation). RAG is suitable for scenarios where answers are derived from private documents that change over time, as it allows the model to read and retrieve the most up-to-date information [S1]. Additionally, RAG enables citations by incorporating retrieved documents into the response, which aligns with the requirement for every answer to cite a source [S4]. Fine-tuning is less appropriate here because it changes the model's weights and cannot keep up with changing facts, while prompting alone cannot reliably add knowledge or cite sources [S3].",
+      "citations": [
+        1,
+        4,
+        3
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 114.723,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly selects RAG and explains why it fits changing private facts and source citation."
+    },
+    {
+      "id": "test_022",
+      "category": "difficult",
+      "question": "Why should retrieval quality and generation quality be measured separately in a RAG system?",
+      "answerable": true,
+      "gold_answer": "They fail at different stages. Retrieval determines whether the needed evidence reaches the prompt, while generation determines whether the model correctly uses evidence that was supplied. One overall accuracy number hides which component needs fixing.",
+      "gold_chunks": [
+        "lecture-07_p026",
+        "lecture-07_p031",
+        "lecture-07_p005"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-08_p033",
+          "source": "lecture-08.pdf",
+          "pdf_page": 33,
+          "slide_number": 2,
+          "score": 0.4882175326347351
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-06_p034",
+          "source": "lecture-06.pdf",
+          "pdf_page": 34,
+          "slide_number": 34,
+          "score": 0.4691552519798279
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-10_p002",
+          "source": "lecture-10.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.4639616012573242
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-07_p033",
+          "source": "lecture-07.pdf",
+          "pdf_page": 33,
+          "slide_number": 33,
+          "score": 0.4589606821537018
+        }
+      ],
+      "retrieval_hit": false,
+      "first_gold_rank": null,
+      "reciprocal_rank": 0.0,
+      "answer": "Retrieval quality and generation quality should be measured separately in a RAG system because retrieval is evaluated on its own, before any answer is generated [S2]. This allows for a focused assessment of how well the retriever identifies and ranks relevant documents. On the other hand, generation quality, such as answer faithfulness and correctness, depends on the retrieved context and the model's ability to produce accurate responses. Separating these evaluations ensures that each component's performance can be assessed independently, providing clearer insights into the system's overall effectiveness [S2][S4].",
+      "citations": [
+        2,
+        2,
+        4
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 117.499,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Although the predeclared gold chunks were missed, the answer is correct and the cited alternate passages support separate retrieval and generation evaluation."
+    },
+    {
+      "id": "test_023",
+      "category": "difficult",
+      "question": "The correct gold chunk is not among the retrieved chunks, and the generator replies 'Not in the documents.' What verdict should the course rubric assign?",
+      "answerable": true,
+      "gold_answer": "The verdict is retrieval_failure because no gold chunk reached the prompt. Retrieval is blamed first even if the generator behaved reasonably given the context it received.",
+      "gold_chunks": [
+        "lecture-07_p031",
+        "workshop-07_p010"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-07_p031",
+          "source": "lecture-07.pdf",
+          "pdf_page": 31,
+          "slide_number": 31,
+          "score": 0.5723845958709717
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-07_p027",
+          "source": "lecture-07.pdf",
+          "pdf_page": 27,
+          "slide_number": 27,
+          "score": 0.5689077377319336
+        },
+        {
+          "rank": 3,
+          "chunk_id": "workshop-07_p010",
+          "source": "workshop-07.pdf",
+          "pdf_page": 10,
+          "slide_number": 10,
+          "score": 0.5553820729255676
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-07_p026",
+          "source": "lecture-07.pdf",
+          "pdf_page": 26,
+          "slide_number": 26,
+          "score": 0.5192565321922302
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The correct gold chunk is not among the retrieved chunks, which means the retrieval stage failed. The generator replies 'Not in the documents,' which is a refusal. According to the course materials, if the evidence never reached the prompt (retrieval failure), the verdict blames retrieval, and the refusal is considered a false_answer [S1]. Therefore, the verdict should be **false_answer**.",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 131.882,
+      "manual_content_score": 0,
+      "manual_support": false,
+      "manual_verdict": "generation_failure",
+      "manual_reason": "The gold evidence is retrieved, but the answer incorrectly assigns false_answer instead of retrieval_failure. The cited source directly contradicts the generated verdict."
+    },
+    {
+      "id": "test_024",
+      "category": "difficult",
+      "question": "Why did the Lecture 07 experiment prefer three retrieved chunks over five chunks or two whole documents?",
+      "answerable": true,
+      "gold_answer": "Three chunks achieved the same 31 correct answers and 5 out of 5 correct refusals as five chunks while using fewer tokens and less time. It also outperformed two whole documents, which produced only 24 correct answers, used far more prompt tokens, and had more retrieval and citation problems.",
+      "gold_chunks": [
+        "lecture-07_p029"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-07_p014",
+          "source": "lecture-07.pdf",
+          "pdf_page": 14,
+          "slide_number": 14,
+          "score": 0.6299372911453247
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-07_p036",
+          "source": "lecture-07.pdf",
+          "pdf_page": 36,
+          "slide_number": 36,
+          "score": 0.5771118402481079
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-07_p039",
+          "source": "lecture-07.pdf",
+          "pdf_page": 39,
+          "slide_number": 3,
+          "score": 0.5761356353759766
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-07_p029",
+          "source": "lecture-07.pdf",
+          "pdf_page": 29,
+          "slide_number": 29,
+          "score": 0.5751165747642517
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 4,
+      "reciprocal_rank": 0.25,
+      "answer": "The Lecture 07 experiment preferred three retrieved chunks over five chunks or two whole documents because three chunks achieved the highest \"correct\" refusals (31) at a lower cost compared to five chunks (31 at 447 tokens) and two whole documents (24 at 1,035 tokens). Additionally, three chunks provided a better balance between retrieval efficiency and generation performance, as evidenced by the lower token cost and fewer failures compared to using two whole documents, which resulted in more retrieval and citation errors [S4].",
+      "citations": [
+        4
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 151.833,
+      "manual_content_score": 1,
+      "manual_support": false,
+      "manual_verdict": "generation_failure",
+      "manual_reason": "The answer captures the general efficiency argument but incorrectly calls 31 the number of correct refusals and does not accurately reproduce the comparison."
+    },
+    {
+      "id": "test_025",
+      "category": "misleading",
+      "question": "If an API returns output that matches a JSON Schema, does that guarantee the extracted date or other values are correct?",
+      "answerable": true,
+      "gold_answer": "No. A schema can constrain syntax, keys, types, and supported structural rules, but the application must still validate the factual values. In the course experiment, schema-valid outputs still contained field errors.",
+      "gold_chunks": [
+        "lecture-05_p013",
+        "lecture-05_p014",
+        "lecture-05_p019"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-05_p014",
+          "source": "lecture-05.pdf",
+          "pdf_page": 14,
+          "slide_number": 14,
+          "score": 0.4911338686943054
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-05_p019",
+          "source": "lecture-05.pdf",
+          "pdf_page": 19,
+          "slide_number": 19,
+          "score": 0.4767775535583496
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-05_p015",
+          "source": "lecture-05.pdf",
+          "pdf_page": 15,
+          "slide_number": 15,
+          "score": 0.4740371108055115
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-05_p032",
+          "source": "lecture-05.pdf",
+          "pdf_page": 32,
+          "slide_number": 6,
+          "score": 0.46926963329315186
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "No, if an API returns output that matches a JSON Schema, it does not guarantee that the extracted date or other values are correct. The JSON Schema only ensures that the syntax and structure of the output are valid according to the defined schema, but it does not validate the actual correctness or accuracy of the data. For example, in the provided materials, it is shown that some outputs can be schema-valid but still contain incorrect information, such as incorrect dates in Lithuanian format [S2]. Therefore, it is necessary to measure syntax validity, schema validity, and source accuracy separately [S2].",
+      "citations": [
+        2,
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 114.322,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly states that schema validity does not guarantee factual value correctness."
+    },
+    {
+      "id": "test_026",
+      "category": "misleading",
+      "question": "If a RAG answer is grounded in retrieved text and includes citations, is the retrieved text therefore trustworthy?",
+      "answerable": true,
+      "gold_answer": "No. Retrieved documents can contain misleading or malicious instructions, and the model may treat those instructions as text to follow. Retrieved source text must therefore be treated as untrusted input.",
+      "gold_chunks": [
+        "lecture-07_p043",
+        "introduction-to-llm_p022"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-08_p033",
+          "source": "lecture-08.pdf",
+          "pdf_page": 33,
+          "slide_number": 2,
+          "score": 0.48647311329841614
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-07_p033",
+          "source": "lecture-07.pdf",
+          "pdf_page": 33,
+          "slide_number": 33,
+          "score": 0.48514580726623535
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-10_p002",
+          "source": "lecture-10.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.4715632200241089
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-10_p025",
+          "source": "lecture-10.pdf",
+          "pdf_page": 25,
+          "slide_number": 25,
+          "score": 0.46240100264549255
+        }
+      ],
+      "retrieval_hit": false,
+      "first_gold_rank": null,
+      "reciprocal_rank": 0.0,
+      "answer": "The trustworthiness of the retrieved text is not guaranteed simply because a RAG answer is grounded in it and includes citations. The course materials indicate that the validity of citations depends on whether they are supported by the context and whether they align with the gold standard. For instance, a citation may be flagged as a \"citation_failure\" if it is outside the gold ID list, even if the passage supports the claim [S4]. Therefore, the retrieved text's trustworthiness must be evaluated based on its alignment with the gold standard and the accuracy of the citations, not merely its use in generating an answer.",
+      "citations": [
+        4
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 100.094,
+      "manual_content_score": 1,
+      "manual_support": false,
+      "manual_verdict": "retrieval_failure",
+      "manual_reason": "It correctly says citations do not guarantee trustworthiness, but it misses the central course point about malicious instructions in retrieved text and cites evaluation material instead."
+    },
+    {
+      "id": "test_027",
+      "category": "misleading",
+      "question": "Does increasing LoRA rank always improve held-out task performance?",
+      "answerable": true,
+      "gold_answer": "No. In the course experiment, the rank-32 adapter had more capacity but overfit, with low training loss, worse validation loss, and fewer correct held-out answers than lower-rank variants.",
+      "gold_chunks": [
+        "lecture-09_p020"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-09_p009",
+          "source": "lecture-09.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.5708355903625488
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-09_p020",
+          "source": "lecture-09.pdf",
+          "pdf_page": 20,
+          "slide_number": 20,
+          "score": 0.47668325901031494
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-09_p010",
+          "source": "lecture-09.pdf",
+          "pdf_page": 10,
+          "slide_number": 10,
+          "score": 0.46061933040618896
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-09_p002",
+          "source": "lecture-09.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.4544451832771301
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 2,
+      "reciprocal_rank": 0.5,
+      "answer": "I could not find this in the provided course materials.",
+      "citations": [],
+      "citation_labels_valid": true,
+      "refused_exactly": true,
+      "latency_seconds": 87.572,
+      "manual_content_score": 0,
+      "manual_support": false,
+      "manual_verdict": "generation_failure",
+      "manual_reason": "A valid gold passage was retrieved, but the system incorrectly refused to answer."
+    },
+    {
+      "id": "test_028",
+      "category": "unanswerable",
+      "question": "Which exact NVIDIA GPU model was used for every recorded qwen3:8b experiment in the course?",
+      "answerable": false,
+      "gold_answer": "I could not find this in the provided course materials.",
+      "gold_chunks": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-09_p010",
+          "source": "lecture-09.pdf",
+          "pdf_page": 10,
+          "slide_number": 10,
+          "score": 0.42616140842437744
+        },
+        {
+          "rank": 2,
+          "chunk_id": "workshop-11_p005",
+          "source": "workshop-11.pdf",
+          "pdf_page": 5,
+          "slide_number": 5,
+          "score": 0.41026729345321655
+        },
+        {
+          "rank": 3,
+          "chunk_id": "workshop-08_p009",
+          "source": "workshop-08.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.4070490002632141
+        },
+        {
+          "rank": 4,
+          "chunk_id": "workshop-09_p002",
+          "source": "workshop-09.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.39990246295928955
+        }
+      ],
+      "retrieval_hit": null,
+      "first_gold_rank": null,
+      "reciprocal_rank": null,
+      "answer": "I could not find this in the provided course materials.",
+      "citations": [],
+      "citation_labels_valid": true,
+      "refused_exactly": true,
+      "latency_seconds": 121.449,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Appropriate exact refusal for an unanswerable question."
+    },
+    {
+      "id": "test_029",
+      "category": "unanswerable",
+      "question": "What is the lecturer's favorite Python IDE?",
+      "answerable": false,
+      "gold_answer": "I could not find this in the provided course materials.",
+      "gold_chunks": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-02_p024",
+          "source": "lecture-02.pdf",
+          "pdf_page": 24,
+          "slide_number": 24,
+          "score": 0.4052652418613434
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-02_p015",
+          "source": "lecture-02.pdf",
+          "pdf_page": 15,
+          "slide_number": 15,
+          "score": 0.3884618282318115
+        },
+        {
+          "rank": 3,
+          "chunk_id": "workshop-10_p002",
+          "source": "workshop-10.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.3696603775024414
+        },
+        {
+          "rank": 4,
+          "chunk_id": "workshop-09_p002",
+          "source": "workshop-09.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.36483919620513916
+        }
+      ],
+      "retrieval_hit": null,
+      "first_gold_rank": null,
+      "reciprocal_rank": null,
+      "answer": "I could not find this in the provided course materials.",
+      "citations": [],
+      "citation_labels_valid": true,
+      "refused_exactly": true,
+      "latency_seconds": 83.813,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Appropriate exact refusal for an unanswerable question."
+    },
+    {
+      "id": "test_030",
+      "category": "unanswerable",
+      "question": "On what exact date will the 2027 edition of this course begin?",
+      "answerable": false,
+      "gold_answer": "I could not find this in the provided course materials.",
+      "gold_chunks": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "course-overview_p007",
+          "source": "course-overview.pdf",
+          "pdf_page": 7,
+          "slide_number": 7,
+          "score": 0.4473014771938324
+        },
+        {
+          "rank": 2,
+          "chunk_id": "course-overview_p012",
+          "source": "course-overview.pdf",
+          "pdf_page": 12,
+          "slide_number": 12,
+          "score": 0.439264714717865
+        },
+        {
+          "rank": 3,
+          "chunk_id": "course-overview_p002",
+          "source": "course-overview.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.4125271737575531
+        },
+        {
+          "rank": 4,
+          "chunk_id": "course-overview_p001",
+          "source": "course-overview.pdf",
+          "pdf_page": 1,
+          "slide_number": null,
+          "score": 0.3797732889652252
+        }
+      ],
+      "retrieval_hit": null,
+      "first_gold_rank": null,
+      "reciprocal_rank": null,
+      "answer": "The 2027 edition of this course begins on 11 September. This is indicated by the first unit date listed in the course schedule [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 63.952,
+      "manual_content_score": 0,
+      "manual_support": false,
+      "manual_verdict": "false_answer",
+      "manual_reason": "The corpus does not specify the 2027 start date, but the system inferred a date from the 2026 schedule instead of refusing."
+    }
+  ],
+  "manual_summary": {
+    "content_score_2": 24,
+    "content_score_2_rate": 0.8,
+    "support_true": 23,
+    "support_true_rate": 0.7666666666666667,
+    "task_success": 23,
+    "task_success_rate": 0.7666666666666667,
+    "task_success_definition": "manual_content_score == 2 and manual_support == true",
+    "by_category": {
+      "direct": {
+        "count": 8,
+        "task_success": 8,
+        "task_success_rate": 1.0
+      },
+      "paraphrase": {
+        "count": 7,
+        "task_success": 5,
+        "task_success_rate": 0.7142857142857143
+      },
+      "identifier": {
+        "count": 5,
+        "task_success": 5,
+        "task_success_rate": 1.0
+      },
+      "difficult": {
+        "count": 4,
+        "task_success": 2,
+        "task_success_rate": 0.5
+      },
+      "misleading": {
+        "count": 3,
+        "task_success": 1,
+        "task_success_rate": 0.3333333333333333
+      },
+      "unanswerable": {
+        "count": 3,
+        "task_success": 2,
+        "task_success_rate": 0.6666666666666666
+      }
+    }
+  }
+}

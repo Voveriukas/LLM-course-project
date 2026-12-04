@@ -1,0 +1,86 @@
+{
+  "dense": {
+    "questions": 15,
+    "answerable_questions": 15,
+    "unanswerable_questions": 0,
+    "retrieval_hit_count": 14,
+    "retrieval_hit_rate": 0.9333333333333333,
+    "mrr_at_k": 0.9,
+    "exact_refusals_on_unanswerable": 0,
+    "exact_refusal_rate": null,
+    "valid_citation_label_count": 15,
+    "valid_citation_label_rate": 1.0,
+    "mean_latency_seconds": 89.843,
+    "by_category": {
+      "direct": {
+        "count": 5,
+        "answerable": 5,
+        "retrieval_hits": 5
+      },
+      "paraphrase": {
+        "count": 4,
+        "answerable": 4,
+        "retrieval_hits": 3
+      },
+      "identifier": {
+        "count": 3,
+        "answerable": 3,
+        "retrieval_hits": 3
+      },
+      "difficult": {
+        "count": 3,
+        "answerable": 3,
+        "retrieval_hits": 3
+      }
+    },
+    "content_score_2": 12,
+    "content_score_2_rate": 0.8,
+    "support_true": 11,
+    "support_true_rate": 0.7333333333333333,
+    "task_success": 10,
+    "task_success_rate": 0.6666666666666666,
+    "task_success_definition": "manual_content_score == 2 and manual_support == true"
+  },
+  "hybrid": {
+    "questions": 15,
+    "answerable_questions": 15,
+    "unanswerable_questions": 0,
+    "retrieval_hit_count": 15,
+    "retrieval_hit_rate": 1.0,
+    "mrr_at_k": 0.9,
+    "exact_refusals_on_unanswerable": 0,
+    "exact_refusal_rate": null,
+    "valid_citation_label_count": 15,
+    "valid_citation_label_rate": 1.0,
+    "mean_latency_seconds": 96.032,
+    "by_category": {
+      "direct": {
+        "count": 5,
+        "answerable": 5,
+        "retrieval_hits": 5
+      },
+      "paraphrase": {
+        "count": 4,
+        "answerable": 4,
+        "retrieval_hits": 4
+      },
+      "identifier": {
+        "count": 3,
+        "answerable": 3,
+        "retrieval_hits": 3
+      },
+      "difficult": {
+        "count": 3,
+        "answerable": 3,
+        "retrieval_hits": 3
+      }
+    },
+    "content_score_2": 12,
+    "content_score_2_rate": 0.8,
+    "support_true": 13,
+    "support_true_rate": 0.8666666666666667,
+    "task_success": 12,
+    "task_success_rate": 0.8,
+    "task_success_definition": "manual_content_score == 2 and manual_support == true"
+  }
+}

@@ -26,7 +26,8 @@
     "answerable": true,
     "gold_answer": "A token ID is an index or label for an entry in a tokenizer vocabulary. Arithmetic or numerical distance between token IDs has no semantic meaning.",
     "gold_chunks": [
-      "lecture-02_p013"
+      "lecture-02_p013",
+      "lecture-02_p023"
     ]
   },
   {
@@ -46,7 +47,8 @@
     "answerable": true,
     "gold_answer": "The softmax turns attention scores into weights that sum to one, then the head multiplies those weights by the value vectors to produce a weighted blend of the available information.",
     "gold_chunks": [
-      "lecture-04-recap_p004"
+      "lecture-04-recap_p004",
+      "lecture-03_p023"
     ]
   },
   {
@@ -56,7 +58,9 @@
     "answerable": true,
     "gold_answer": "No. During inference the model weights are frozen. Inference uses forward passes over the prompt and generated tokens, unlike training where weights are updated.",
     "gold_chunks": [
-      "lecture-04_p022"
+      "lecture-04_p022",
+      "lecture-04_p023",
+      "lecture-02_p020"
     ]
   },
   {
@@ -126,7 +130,8 @@
     "answerable": true,
     "gold_answer": "Models can use information at different positions in a long context unevenly, with evidence of weaker use of information in the middle. A larger context window only increases capacity and does not guarantee uniform attention or effective use.",
     "gold_chunks": [
-      "lecture-05_p030"
+      "lecture-05_p030",
+      "lecture-07_p039"
     ]
   },
   {
@@ -146,7 +151,9 @@
     "answerable": true,
     "gold_answer": "Use query rewriting to turn the follow-up into a standalone question before retrieval.",
     "gold_chunks": [
-      "lecture-07_p042"
+      "lecture-07_p042",
+      "lecture-07_p021",
+      "workshop-07_p014"
     ]
   },
   {
@@ -186,7 +193,8 @@
     "answerable": true,
     "gold_answer": "The measured peak memory was 11.5 GB for rank-8 LoRA with the bf16 base and 9.1 GB for rank-8 QLoRA with the 4-bit base.",
     "gold_chunks": [
-      "lecture-09_p010"
+      "lecture-09_p010",
+      "lecture-09_p020"
     ]
   },
   {
@@ -208,7 +216,8 @@
     "gold_answer": "RAG is the appropriate main solution because it changes what the model reads, supports private or changing facts, and supports citations. Fine-tuning is not recommended for teaching the model changing documents.",
     "gold_chunks": [
       "lecture-08_p030",
-      "lecture-09_p029"
+      "lecture-09_p029",
+      "lecture-09_p005"
     ]
   },
   {
@@ -219,7 +228,8 @@
     "gold_answer": "They fail at different stages. Retrieval determines whether the needed evidence reaches the prompt, while generation determines whether the model correctly uses evidence that was supplied. One overall accuracy number hides which component needs fixing.",
     "gold_chunks": [
       "lecture-07_p026",
-      "lecture-07_p031"
+      "lecture-07_p031",
+      "lecture-07_p005"
     ]
   },
   {
@@ -229,7 +239,8 @@
     "answerable": true,
     "gold_answer": "The verdict is retrieval_failure because no gold chunk reached the prompt. Retrieval is blamed first even if the generator behaved reasonably given the context it received.",
     "gold_chunks": [
-      "lecture-07_p031"
+      "lecture-07_p031",
+      "workshop-07_p010"
     ]
   },
   {
@@ -250,7 +261,8 @@
     "gold_answer": "No. A schema can constrain syntax, keys, types, and supported structural rules, but the application must still validate the factual values. In the course experiment, schema-valid outputs still contained field errors.",
     "gold_chunks": [
       "lecture-05_p013",
-      "lecture-05_p014"
+      "lecture-05_p014",
+      "lecture-05_p019"
     ]
   },
   {
@@ -258,9 +270,10 @@
     "category": "misleading",
     "question": "If a RAG answer is grounded in retrieved text and includes citations, is the retrieved text therefore trustworthy?",
     "answerable": true,
-    "gold_answer": "No. Grounding reduces invented facts but does not make retrieved text trustworthy. Retrieved documents can contain misleading or malicious instructions, so they must be treated as untrusted input.",
+    "gold_answer": "No. Retrieved documents can contain misleading or malicious instructions, and the model may treat those instructions as text to follow. Retrieved source text must therefore be treated as untrusted input.",
     "gold_chunks": [
-      "lecture-07_p043"
+      "lecture-07_p043",
+      "introduction-to-llm_p022"
     ]
   },
   {

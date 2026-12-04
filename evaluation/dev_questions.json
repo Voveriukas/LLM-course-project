@@ -18,7 +18,10 @@
     "gold_answer": "No. Examples used for few-shot prompting are supplied in the context and do not update model weights.",
     "gold_chunks": [
       "lecture-05_p008",
-      "introduction-to-llm_p018"
+      "introduction-to-llm_p018",
+      "lecture-05_p002",
+      "lecture-04_p023",
+      "lecture-09_p005"
     ]
   },
   {
@@ -44,12 +47,111 @@
   {
     "id": "dev_005",
     "category": "identifier",
-    "question": "What is cl100k?",
+    "question": "What kind of tokenizer vocabulary is cl100k, and about how large is it?",
     "answerable": true,
-    "gold_answer": "cl100k is a tokenizer/encoding vocabulary discussed in the course materials.",
+    "gold_answer": "cl100k is a subword tokenizer vocabulary/encoding used in the course examples. Its vocabulary has 100,277 entries.",
     "gold_chunks": [
-      "lecture-02_p013",
-      "lecture-02_p011"
+      "lecture-02_p009"
+    ]
+  },
+  {
+    "id": "dev_006",
+    "category": "direct",
+    "question": "What does the KV cache store during generation?",
+    "answerable": true,
+    "gold_answer": "The KV cache stores the keys and values of earlier tokens so they do not need to be recomputed at every generation step.",
+    "gold_chunks": [
+      "lecture-03_p041"
+    ]
+  },
+  {
+    "id": "dev_007",
+    "category": "direct",
+    "question": "What are the system, user, and assistant roles used for in chat messages?",
+    "answerable": true,
+    "gold_answer": "The system role carries standing rules such as task, audience, format, and constraints. The user role contains the current request and its data. Assistant messages contain earlier replies and can also provide worked examples.",
+    "gold_chunks": [
+      "lecture-05_p005"
+    ]
+  },
+  {
+    "id": "dev_008",
+    "category": "paraphrase",
+    "question": "Why does 4-bit quantization make a large model easier to run locally, and what is the tradeoff?",
+    "answerable": true,
+    "gold_answer": "Using 4-bit weights greatly reduces the storage and memory footprint of the frozen model, making local execution more practical. The tradeoff is quantization error and a measurable loss in task quality.",
+    "gold_chunks": [
+      "lecture-09_p010"
+    ]
+  },
+  {
+    "id": "dev_009",
+    "category": "paraphrase",
+    "question": "How can the embeddings for 'happy' and 'unhappy' be close even though their meanings differ?",
+    "answerable": true,
+    "gold_answer": "Embedding similarity reflects similarity of usage and context rather than synonymy. Words such as 'happy' and 'unhappy' can occur in similar contexts and therefore receive similar vector representations.",
+    "gold_chunks": [
+      "lecture-02_p030"
+    ]
+  },
+  {
+    "id": "dev_010",
+    "category": "paraphrase",
+    "question": "Why might generating intermediate steps before a final answer improve accuracy?",
+    "answerable": true,
+    "gold_answer": "Generating intermediate steps adds computation and gives later answer tokens additional context to use. Those steps can still contain mistakes and do not prove that the written explanation reflects the model's internal reasoning.",
+    "gold_chunks": [
+      "lecture-05_p011"
+    ]
+  },
+  {
+    "id": "dev_011",
+    "category": "identifier",
+    "question": "What accuracies were measured for zero-shot, few-shot, and few-shot plus JSON enum in the helpdesk classification demo?",
+    "answerable": true,
+    "gold_answer": "The measured results were 15 out of 24 for zero-shot, 19 out of 24 for few-shot, and 22 out of 24 for few-shot plus a JSON enum of the labels.",
+    "gold_chunks": [
+      "lecture-05_p008"
+    ]
+  },
+  {
+    "id": "dev_012",
+    "category": "identifier",
+    "question": "About how much memory does Lecture 04 estimate an 8B model needs for 4-bit inference, before cache and runtime overhead?",
+    "answerable": true,
+    "gold_answer": "Lecture 04 estimates about 5 GB for the 4-bit model weights, plus additional cache and runtime memory.",
+    "gold_chunks": [
+      "lecture-04_p022"
+    ]
+  },
+  {
+    "id": "dev_013",
+    "category": "difficult",
+    "question": "Why can FlashAttention reduce attention memory use while the attention arithmetic still remains quadratic in sequence length?",
+    "answerable": true,
+    "gold_answer": "FlashAttention computes the attention grid in tiles and avoids storing the full T by T matrix, reducing memory use. It still has to perform the pairwise attention matching across tokens, so the arithmetic remains quadratic in sequence length.",
+    "gold_chunks": [
+      "lecture-03_p041"
+    ]
+  },
+  {
+    "id": "dev_014",
+    "category": "difficult",
+    "question": "Why does the course recommend separating extraction, validation, and reply generation instead of asking one prompt to do everything?",
+    "answerable": true,
+    "gold_answer": "Separating the stages gives each prompt one clear goal, makes failures easier to locate and test, and lets deterministic code handle tasks such as dates, arithmetic, lookups, and validation. The cost is additional calls and latency.",
+    "gold_chunks": [
+      "lecture-05_p012"
+    ]
+  },
+  {
+    "id": "dev_015",
+    "category": "difficult",
+    "question": "Why can putting evidence or reasoning before the final answer change correctness in causal generation?",
+    "answerable": true,
+    "gold_answer": "A causal model generates tokens from left to right, so an answer written first cannot use reasoning that appears later. If evidence or reasoning is generated first, later answer tokens can condition on it. The course also notes that JSON property order is not a portable generation guarantee.",
+    "gold_chunks": [
+      "lecture-05_p018"
     ]
   }
 ]

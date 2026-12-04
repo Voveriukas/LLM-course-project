@@ -1,0 +1,937 @@
+{
+  "system_name": "baseline_dense",
+  "split": "dev",
+  "summary": {
+    "questions": 15,
+    "answerable_questions": 15,
+    "unanswerable_questions": 0,
+    "retrieval_hit_count": 14,
+    "retrieval_hit_rate": 0.9333333333333333,
+    "mrr_at_k": 0.9,
+    "exact_refusals_on_unanswerable": 0,
+    "exact_refusal_rate": null,
+    "valid_citation_label_count": 15,
+    "valid_citation_label_rate": 1.0,
+    "mean_latency_seconds": 89.843,
+    "by_category": {
+      "direct": {
+        "count": 5,
+        "answerable": 5,
+        "retrieval_hits": 5
+      },
+      "paraphrase": {
+        "count": 4,
+        "answerable": 4,
+        "retrieval_hits": 3
+      },
+      "identifier": {
+        "count": 3,
+        "answerable": 3,
+        "retrieval_hits": 3
+      },
+      "difficult": {
+        "count": 3,
+        "answerable": 3,
+        "retrieval_hits": 3
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "dev_001",
+      "category": "direct",
+      "question": "What is few-shot prompting?",
+      "answerable": true,
+      "gold_answer": "Few-shot prompting provides a small number of examples in the prompt. It is in-context learning and does not change the model weights.",
+      "gold_chunks": [
+        "lecture-05_p008",
+        "introduction-to-llm_p018"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-05_p008",
+          "source": "lecture-05.pdf",
+          "pdf_page": 8,
+          "slide_number": 8,
+          "score": 0.5558070540428162
+        },
+        {
+          "rank": 2,
+          "chunk_id": "introduction-to-llm_p018",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 18,
+          "slide_number": 18,
+          "score": 0.48738619685173035
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-05_p007",
+          "source": "lecture-05.pdf",
+          "pdf_page": 7,
+          "slide_number": 7,
+          "score": 0.47603368759155273
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-05_p023",
+          "source": "lecture-05.pdf",
+          "pdf_page": 23,
+          "slide_number": 23,
+          "score": 0.3739859461784363
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "Few-shot prompting is a technique where a model is given a few examples of a task along with instructions, allowing it to perform the task without additional training. This method enables the model to infer the correct approach based on the provided examples. According to the course materials, few-shot prompting is a form of in-context learning, where the examples change which continuation is most likely, without altering the model's weights [S1]. It is also described as specifying the task at inference time, with the prompt acting as part of the program [S2]. The examples provided in the prompt help the model understand the task and the expected output format [S3].",
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 111.77,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correct definition of few-shot prompting, including in-context learning and unchanged weights. Cited passages support the claims."
+    },
+    {
+      "id": "dev_002",
+      "category": "paraphrase",
+      "question": "Does showing examples to the model change its weights?",
+      "answerable": true,
+      "gold_answer": "No. Examples used for few-shot prompting are supplied in the context and do not update model weights.",
+      "gold_chunks": [
+        "lecture-05_p008",
+        "introduction-to-llm_p018",
+        "lecture-05_p002",
+        "lecture-04_p023",
+        "lecture-09_p005"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-03_p012",
+          "source": "lecture-03.pdf",
+          "pdf_page": 12,
+          "slide_number": 12,
+          "score": 0.500359296798706
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-03_p032",
+          "source": "lecture-03.pdf",
+          "pdf_page": 32,
+          "slide_number": 29,
+          "score": 0.4941866397857666
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-03_p021",
+          "source": "lecture-03.pdf",
+          "pdf_page": 21,
+          "slide_number": 21,
+          "score": 0.48586946725845337
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-09_p002",
+          "source": "lecture-09.pdf",
+          "pdf_page": 2,
+          "slide_number": 2,
+          "score": 0.4782596826553345
+        }
+      ],
+      "retrieval_hit": false,
+      "first_gold_rank": null,
+      "reciprocal_rank": 0.0,
+      "answer": "Yes, showing examples to the model can change its weights. According to the course materials, when examples are provided, the model's weights are adjusted during training. This is part of the process of tuning the model, where the weights are modified based on the examples provided. The course materials mention that \"LoRA\" and \"QLoRA\" train by changing the weights, indicating that examples influence the model's weights during training [S4].",
+      "citations": [
+        4
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 78.619,
+      "manual_content_score": 0,
+      "manual_support": false,
+      "manual_verdict": "retrieval_failure",
+      "manual_reason": "Answers Yes instead of No. No gold passage reached the dense top 4, and the cited tuning passage does not support the claim that prompt examples update weights."
+    },
+    {
+      "id": "dev_003",
+      "category": "direct",
+      "question": "What is the purpose of causal masking?",
+      "answerable": true,
+      "gold_answer": "Causal masking prevents a position from reading future tokens, so training matches left-to-right generation.",
+      "gold_chunks": [
+        "lecture-03_p030"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-03_p030",
+          "source": "lecture-03.pdf",
+          "pdf_page": 30,
+          "slide_number": 27,
+          "score": 0.4285128116607666
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-04_p006",
+          "source": "lecture-04.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.42702561616897583
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-03_p032",
+          "source": "lecture-03.pdf",
+          "pdf_page": 32,
+          "slide_number": 29,
+          "score": 0.400887668132782
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-03_p043",
+          "source": "lecture-03.pdf",
+          "pdf_page": 43,
+          "slide_number": 39,
+          "score": 0.40022653341293335
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The purpose of causal masking is to ensure that a model only reads itself and everything to the left, preventing it from accessing information to the right. This mechanism enforces a left-to-right processing order, which is essential for the model to learn prediction rather than mere copying during training. It also aligns the training process with the generation process, ensuring that the model sees the same information during both phases [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 80.804,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correct explanation of causal masking and left-to-right training/generation. Supported by the cited slide."
+    },
+    {
+      "id": "dev_004",
+      "category": "direct",
+      "question": "What does temperature do to token probabilities?",
+      "answerable": true,
+      "gold_answer": "Temperature rescales logits before softmax. Lower temperature sharpens the distribution and higher temperature flattens it without changing token ranking.",
+      "gold_chunks": [
+        "introduction-to-llm_p011"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "introduction-to-llm_p011",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.5165814757347107
+        },
+        {
+          "rank": 2,
+          "chunk_id": "introduction-to-llm_p013",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 13,
+          "slide_number": 13,
+          "score": 0.4326760768890381
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-10_p006",
+          "source": "lecture-10.pdf",
+          "pdf_page": 6,
+          "slide_number": 6,
+          "score": 0.4009506106376648
+        },
+        {
+          "rank": 4,
+          "chunk_id": "introduction-to-llm_p008",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 8,
+          "slide_number": 8,
+          "score": 0.3977554738521576
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "Temperature rescales the raw scores (logits) of tokens before applying the softmax function, which affects the sharpness or flatness of the resulting probability distribution. A lower temperature (e.g., T = 0.5) sharpens the distribution, making the model more confident by assigning higher probabilities to the top token and lower probabilities to others. Conversely, a higher temperature (e.g., T = 2.0) flattens the distribution, leading to more varied and less confident predictions [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 108.225,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly explains temperature as logit rescaling that sharpens or flattens probabilities. Supported by the cited slide."
+    },
+    {
+      "id": "dev_005",
+      "category": "identifier",
+      "question": "What kind of tokenizer vocabulary is cl100k, and about how large is it?",
+      "answerable": true,
+      "gold_answer": "cl100k is a subword tokenizer vocabulary/encoding used in the course examples. Its vocabulary has 100,277 entries.",
+      "gold_chunks": [
+        "lecture-02_p009"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-02_p013",
+          "source": "lecture-02.pdf",
+          "pdf_page": 13,
+          "slide_number": 13,
+          "score": 0.5249529480934143
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-02_p009",
+          "source": "lecture-02.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.5001609921455383
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-02_p011",
+          "source": "lecture-02.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.48857930302619934
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-02_p005",
+          "source": "lecture-02.pdf",
+          "pdf_page": 5,
+          "slide_number": 5,
+          "score": 0.4454537630081177
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 2,
+      "reciprocal_rank": 0.5,
+      "answer": "The cl100k tokenizer uses a subword vocabulary, which is a common approach in modern LLMs, learned from data using byte-pair encoding [S2]. The vocabulary size of cl100k is approximately 100,277 [S2].",
+      "citations": [
+        2,
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 81.907,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly identifies cl100k as a subword vocabulary and gives 100,277 entries. Supported by the cited slide."
+    },
+    {
+      "id": "dev_006",
+      "category": "direct",
+      "question": "What does the KV cache store during generation?",
+      "answerable": true,
+      "gold_answer": "The KV cache stores the keys and values of earlier tokens so they do not need to be recomputed at every generation step.",
+      "gold_chunks": [
+        "lecture-03_p041"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-03_p041",
+          "source": "lecture-03.pdf",
+          "pdf_page": 41,
+          "slide_number": 37,
+          "score": 0.505990207195282
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-03_p051",
+          "source": "lecture-03.pdf",
+          "pdf_page": 51,
+          "slide_number": 47,
+          "score": 0.3760732114315033
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-04-recap_p004",
+          "source": "lecture-04-recap.pdf",
+          "pdf_page": 4,
+          "slide_number": 4,
+          "score": 0.3189150094985962
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-03_p033",
+          "source": "lecture-03.pdf",
+          "pdf_page": 33,
+          "slide_number": 30,
+          "score": 0.31852564215660095
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The KV cache stores the keys and values of every earlier word during generation. This is explicitly stated in the course materials, which describe the KV cache as \"the per-token record the model keeps\" and explain that it contains \"the keys and values of every earlier word\" [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 71.993,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly states that the KV cache stores keys and values of earlier tokens. Supported by the cited slide."
+    },
+    {
+      "id": "dev_007",
+      "category": "direct",
+      "question": "What are the system, user, and assistant roles used for in chat messages?",
+      "answerable": true,
+      "gold_answer": "The system role carries standing rules such as task, audience, format, and constraints. The user role contains the current request and its data. Assistant messages contain earlier replies and can also provide worked examples.",
+      "gold_chunks": [
+        "lecture-05_p005"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-05_p005",
+          "source": "lecture-05.pdf",
+          "pdf_page": 5,
+          "slide_number": 5,
+          "score": 0.4950244128704071
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-04_p013",
+          "source": "lecture-04.pdf",
+          "pdf_page": 13,
+          "slide_number": 13,
+          "score": 0.36797136068344116
+        },
+        {
+          "rank": 3,
+          "chunk_id": "introduction-to-llm_p019",
+          "source": "Introduction to LLM.pdf",
+          "pdf_page": 19,
+          "slide_number": 19,
+          "score": 0.3562195301055908
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-05_p007",
+          "source": "lecture-05.pdf",
+          "pdf_page": 7,
+          "slide_number": 7,
+          "score": 0.34891068935394287
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The system, user, and assistant roles in chat messages are used to define the context and structure of the conversation. The system role provides instructions, rules, and guidelines for how the assistant should behave [S1]. The user role represents the person or entity initiating the request or question. The assistant role is the entity that generates responses based on the system instructions, user input, and previous interactions [S1]. These roles help the model understand the context and produce appropriate replies.",
+      "citations": [
+        1,
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 73.71,
+      "manual_content_score": 1,
+      "manual_support": true,
+      "manual_verdict": "partial_answer",
+      "manual_reason": "System and user roles are explained well, but the assistant-role explanation omits the course emphasis on earlier assistant replies and worked examples."
+    },
+    {
+      "id": "dev_008",
+      "category": "paraphrase",
+      "question": "Why does 4-bit quantization make a large model easier to run locally, and what is the tradeoff?",
+      "answerable": true,
+      "gold_answer": "Using 4-bit weights greatly reduces the storage and memory footprint of the frozen model, making local execution more practical. The tradeoff is quantization error and a measurable loss in task quality.",
+      "gold_chunks": [
+        "lecture-09_p010"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-09_p010",
+          "source": "lecture-09.pdf",
+          "pdf_page": 10,
+          "slide_number": 10,
+          "score": 0.5215933322906494
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-04_p034",
+          "source": "lecture-04.pdf",
+          "pdf_page": 34,
+          "slide_number": 9,
+          "score": 0.4543934762477875
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-09_p020",
+          "source": "lecture-09.pdf",
+          "pdf_page": 20,
+          "slide_number": 20,
+          "score": 0.4513588547706604
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-04_p022",
+          "source": "lecture-04.pdf",
+          "pdf_page": 22,
+          "slide_number": 21,
+          "score": 0.42236244678497314
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "4-bit quantization makes a large model easier to run locally because it significantly reduces the memory footprint. For example, a 4-bit base model uses 9.1 GB of memory compared to 11.5 GB for a 16-bit model [S3]. Additionally, the 4-bit base model requires less disk space (0.9 GB) compared to the 16-bit version (3.2 GB) [S1]. This reduction in memory and storage allows a large model, such as a 7–8 B model, to fit on a single 16–24 GB GPU [S1].\n\nThe tradeoff of 4-bit quantization is a slight increase in computational steps and potential quantization error in every layer. The 4-bit base model takes longer to process (378 s) compared to the 16-bit version (309 s) [S3]. Furthermore, the quantization error may affect model performance, though the adapter can partially compensate for this [S1].",
+      "citations": [
+        3,
+        1,
+        1,
+        3,
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 144.407,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correct core explanation: 4-bit quantization reduces memory/storage and introduces quantization/performance tradeoffs. The numerical examples are supported by the cited slides."
+    },
+    {
+      "id": "dev_009",
+      "category": "paraphrase",
+      "question": "How can the embeddings for 'happy' and 'unhappy' be close even though their meanings differ?",
+      "answerable": true,
+      "gold_answer": "Embedding similarity reflects similarity of usage and context rather than synonymy. Words such as 'happy' and 'unhappy' can occur in similar contexts and therefore receive similar vector representations.",
+      "gold_chunks": [
+        "lecture-02_p030"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-02_p030",
+          "source": "lecture-02.pdf",
+          "pdf_page": 30,
+          "slide_number": 30,
+          "score": 0.4813322126865387
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-06_p009",
+          "source": "lecture-06.pdf",
+          "pdf_page": 9,
+          "slide_number": 9,
+          "score": 0.454230397939682
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-02_p032",
+          "source": "lecture-02.pdf",
+          "pdf_page": 32,
+          "slide_number": 32,
+          "score": 0.4077550768852234
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-06_p018",
+          "source": "lecture-06.pdf",
+          "pdf_page": 18,
+          "slide_number": 18,
+          "score": 0.3932538628578186
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The embeddings for 'happy' and 'unhappy' can be close even though their meanings differ because the similarity is based on distributional hypothesis, which states that words used in similar contexts tend to have similar embeddings [S1]. In the case of 'happy' and 'unhappy', they are used in contexts that are semantically related, such as expressing emotional states, which leads to their embeddings being close in the embedding space. However, this does not imply synonymy, as the distributional similarity does not equate to synonymy [S1].",
+      "citations": [
+        1,
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 110.011,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly distinguishes distributional similarity from synonymy. Supported by the cited slide."
+    },
+    {
+      "id": "dev_010",
+      "category": "paraphrase",
+      "question": "Why might generating intermediate steps before a final answer improve accuracy?",
+      "answerable": true,
+      "gold_answer": "Generating intermediate steps adds computation and gives later answer tokens additional context to use. Those steps can still contain mistakes and do not prove that the written explanation reflects the model's internal reasoning.",
+      "gold_chunks": [
+        "lecture-05_p011"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-05_p011",
+          "source": "lecture-05.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.5125394463539124
+        },
+        {
+          "rank": 2,
+          "chunk_id": "workshop-08_p003",
+          "source": "workshop-08.pdf",
+          "pdf_page": 3,
+          "slide_number": 3,
+          "score": 0.39019012451171875
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-11_p021",
+          "source": "lecture-11.pdf",
+          "pdf_page": 21,
+          "slide_number": 21,
+          "score": 0.38003313541412354
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-08_p015",
+          "source": "lecture-08.pdf",
+          "pdf_page": 15,
+          "slide_number": 15,
+          "score": 0.3755784034729004
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "Generating intermediate steps before a final answer improves accuracy because it adds computation, allowing later tokens to use those steps as context, including any mistakes in them [S1]. This process helps in identifying and correcting errors during the reasoning phase, which can lead to a more accurate final answer.",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 79.433,
+      "manual_content_score": 2,
+      "manual_support": false,
+      "manual_verdict": "support_failure",
+      "manual_reason": "Core explanation is correct, but the added claim that intermediate steps help identify and correct errors is not supported by the cited passage, which explicitly notes that intermediate steps can contain mistakes."
+    },
+    {
+      "id": "dev_011",
+      "category": "identifier",
+      "question": "What accuracies were measured for zero-shot, few-shot, and few-shot plus JSON enum in the helpdesk classification demo?",
+      "answerable": true,
+      "gold_answer": "The measured results were 15 out of 24 for zero-shot, 19 out of 24 for few-shot, and 22 out of 24 for few-shot plus a JSON enum of the labels.",
+      "gold_chunks": [
+        "lecture-05_p008"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-05_p008",
+          "source": "lecture-05.pdf",
+          "pdf_page": 8,
+          "slide_number": 8,
+          "score": 0.6026428937911987
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-05_p007",
+          "source": "lecture-05.pdf",
+          "pdf_page": 7,
+          "slide_number": 7,
+          "score": 0.5305282473564148
+        },
+        {
+          "rank": 3,
+          "chunk_id": "workshop-07_p011",
+          "source": "workshop-07.pdf",
+          "pdf_page": 11,
+          "slide_number": 11,
+          "score": 0.49933409690856934
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-10_p035",
+          "source": "lecture-10.pdf",
+          "pdf_page": 35,
+          "slide_number": 3,
+          "score": 0.4979747533798218
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The helpdesk classification demo measured the following accuracies:\n\n- Zero-shot: 15 / 24\n- Few-shot: 19 / 24\n- Few-shot + JSON enum: 22 / 24\n\nThese results are from the few-shot results section of the course materials [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 67.099,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "All three measured results are correct and directly supported by the cited slide."
+    },
+    {
+      "id": "dev_012",
+      "category": "identifier",
+      "question": "About how much memory does Lecture 04 estimate an 8B model needs for 4-bit inference, before cache and runtime overhead?",
+      "answerable": true,
+      "gold_answer": "Lecture 04 estimates about 5 GB for the 4-bit model weights, plus additional cache and runtime memory.",
+      "gold_chunks": [
+        "lecture-04_p022"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-04_p022",
+          "source": "lecture-04.pdf",
+          "pdf_page": 22,
+          "slide_number": 21,
+          "score": 0.6325783729553223
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-09_p020",
+          "source": "lecture-09.pdf",
+          "pdf_page": 20,
+          "slide_number": 20,
+          "score": 0.5555447936058044
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-09_p026",
+          "source": "lecture-09.pdf",
+          "pdf_page": 26,
+          "slide_number": 26,
+          "score": 0.54558265209198
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-09_p008",
+          "source": "lecture-09.pdf",
+          "pdf_page": 8,
+          "slide_number": 8,
+          "score": 0.5408158302307129
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "According to Lecture 04, an 8B model needs approximately 16 GB of memory at 4-bit inference, before cache and runtime overhead [S1].",
+      "citations": [
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 87.675,
+      "manual_content_score": 0,
+      "manual_support": false,
+      "manual_verdict": "generation_failure",
+      "manual_reason": "The correct passage is retrieved at rank 1, but the answer reports 16 GB instead of about 5 GB for 4-bit weights. The citation contradicts the generated value."
+    },
+    {
+      "id": "dev_013",
+      "category": "difficult",
+      "question": "Why can FlashAttention reduce attention memory use while the attention arithmetic still remains quadratic in sequence length?",
+      "answerable": true,
+      "gold_answer": "FlashAttention computes the attention grid in tiles and avoids storing the full T by T matrix, reducing memory use. It still has to perform the pairwise attention matching across tokens, so the arithmetic remains quadratic in sequence length.",
+      "gold_chunks": [
+        "lecture-03_p041"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-03_p041",
+          "source": "lecture-03.pdf",
+          "pdf_page": 41,
+          "slide_number": 37,
+          "score": 0.5096417665481567
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-03_p033",
+          "source": "lecture-03.pdf",
+          "pdf_page": 33,
+          "slide_number": 30,
+          "score": 0.4365440011024475
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-03_p023",
+          "source": "lecture-03.pdf",
+          "pdf_page": 23,
+          "slide_number": 23,
+          "score": 0.39438676834106445
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-03_p008",
+          "source": "lecture-03.pdf",
+          "pdf_page": 8,
+          "slide_number": 8,
+          "score": 0.38448894023895264
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "FlashAttention reduces attention memory use because it computes the T × T grid in tiles and never stores the entire grid in memory [S1]. While the arithmetic of attention remains quadratic in sequence length due to the nature of the operations involved [S2], the memory optimization allows for efficient computation without increasing memory usage significantly. This approach enables the model to handle longer sequences without the memory overhead of storing the full attention matrix.",
+      "citations": [
+        1,
+        2
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 64.31,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly explains tiled memory use and quadratic attention arithmetic. Cited passages support the answer."
+    },
+    {
+      "id": "dev_014",
+      "category": "difficult",
+      "question": "Why does the course recommend separating extraction, validation, and reply generation instead of asking one prompt to do everything?",
+      "answerable": true,
+      "gold_answer": "Separating the stages gives each prompt one clear goal, makes failures easier to locate and test, and lets deterministic code handle tasks such as dates, arithmetic, lookups, and validation. The cost is additional calls and latency.",
+      "gold_chunks": [
+        "lecture-05_p012"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-05_p012",
+          "source": "lecture-05.pdf",
+          "pdf_page": 12,
+          "slide_number": 12,
+          "score": 0.5840816497802734
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-05_p025",
+          "source": "lecture-05.pdf",
+          "pdf_page": 25,
+          "slide_number": 25,
+          "score": 0.520183801651001
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-05_p026",
+          "source": "lecture-05.pdf",
+          "pdf_page": 26,
+          "slide_number": 26,
+          "score": 0.48178786039352417
+        },
+        {
+          "rank": 4,
+          "chunk_id": "course-overview_p003",
+          "source": "course-overview.pdf",
+          "pdf_page": 3,
+          "slide_number": 3,
+          "score": 0.48103803396224976
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "The course recommends separating extraction, validation, and reply generation because it allows each step to have a single goal, format, and place to look when it fails, making it easier to get right and test [S1]. By separating these steps, errors can be identified and addressed at specific stages, such as scoring extraction separately from the reply and testing the complete pipeline for errors that may pass between steps. Additionally, using code for reliable tasks like dates, arithmetic, and validation, while reserving the model for language tasks, enhances efficiency and accuracy [S1].",
+      "citations": [
+        1,
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 77.495,
+      "manual_content_score": 2,
+      "manual_support": true,
+      "manual_verdict": "success",
+      "manual_reason": "Correctly explains separation for testability, failure isolation, and deterministic code for reliable operations. Supported by the cited slide."
+    },
+    {
+      "id": "dev_015",
+      "category": "difficult",
+      "question": "Why can putting evidence or reasoning before the final answer change correctness in causal generation?",
+      "answerable": true,
+      "gold_answer": "A causal model generates tokens from left to right, so an answer written first cannot use reasoning that appears later. If evidence or reasoning is generated first, later answer tokens can condition on it. The course also notes that JSON property order is not a portable generation guarantee.",
+      "gold_chunks": [
+        "lecture-05_p018"
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "lecture-05_p018",
+          "source": "lecture-05.pdf",
+          "pdf_page": 18,
+          "slide_number": 18,
+          "score": 0.44188863039016724
+        },
+        {
+          "rank": 2,
+          "chunk_id": "lecture-03_p030",
+          "source": "lecture-03.pdf",
+          "pdf_page": 30,
+          "slide_number": 27,
+          "score": 0.40456345677375793
+        },
+        {
+          "rank": 3,
+          "chunk_id": "lecture-05_p031",
+          "source": "lecture-05.pdf",
+          "pdf_page": 31,
+          "slide_number": 5,
+          "score": 0.3719784915447235
+        },
+        {
+          "rank": 4,
+          "chunk_id": "lecture-04-recap_p016",
+          "source": "lecture-04-recap.pdf",
+          "pdf_page": 16,
+          "slide_number": 10,
+          "score": 0.36498168110847473
+        }
+      ],
+      "retrieval_hit": true,
+      "first_gold_rank": 1,
+      "reciprocal_rank": 1.0,
+      "answer": "Putting evidence or reasoning before the final answer can change correctness in causal generation because the model generates tokens one at a time, and each token can only see the previous tokens due to the causal mask [S2]. If the answer is generated first, the model fixes the answer before generating the reasoning, which prevents later tokens from revising the earlier answer. This can lead to incorrect answers since the model cannot revise its initial output. In contrast, generating evidence or reasoning first allows the model to build its response step-by-step, ensuring that the final answer is based on the reasoning process, which can improve correctness [S1].",
+      "citations": [
+        2,
+        1
+      ],
+      "citation_labels_valid": true,
+      "refused_exactly": false,
+      "latency_seconds": 110.186,
+      "manual_content_score": 2,
+      "manual_support": false,
+      "manual_verdict": "support_failure",
+      "manual_reason": "The causal-order explanation is correct, but the claim that reasoning-first ensures the answer is based on the reasoning process is too strong. The source explicitly warns that visible reasoning does not establish the model's internal reasoning process."
+    }
+  ],
+  "manual_summary": {
+    "content_score_2": 12,
+    "content_score_2_rate": 0.8,
+    "support_true": 11,
+    "support_true_rate": 0.7333333333333333,
+    "task_success": 10,
+    "task_success_rate": 0.6666666666666666,
+    "task_success_definition": "manual_content_score == 2 and manual_support == true"
+  }
+}
